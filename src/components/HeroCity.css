@@ -1,0 +1,173 @@
+/* Portada: recorrido por la ciudad guiado por el scroll */
+.city-track {
+  position: relative;
+  height: 520vh;
+}
+
+.city-stage {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  z-index: 0;
+  overflow: hidden;
+  transition: opacity 0.2s linear;
+}
+
+.city-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 1.6s var(--ease-fluid);
+}
+
+.city-canvas.is-ready {
+  opacity: 1;
+}
+
+.city-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* solo lo justo para leer el título y los rótulos */
+  background:
+    linear-gradient(to right, rgba(5, 5, 5, 0.8), rgba(5, 5, 5, 0.35) 35%, transparent 55%),
+    linear-gradient(to bottom, transparent 70%, rgba(5, 5, 5, 0.7));
+}
+
+/* trama de puntos de imprenta: más densa hacia los bordes, como en una viñeta de historieta */
+.city-halftone {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(20, 6, 40, 0.7) 0.9px, transparent 1.4px);
+  background-size: 6px 6px;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 60% 45%, transparent 55%, #000 100%);
+  mask-image: radial-gradient(ellipse 75% 70% at 60% 45%, transparent 55%, #000 100%);
+  opacity: 0.35;
+}
+
+.city-hero-content {
+  position: absolute;
+  left: 5vw;
+  top: 50%;
+  margin-top: -18vh;
+  z-index: 2;
+  will-change: opacity, transform;
+}
+
+.city-title {
+  display: grid;
+  place-items: center start;
+  cursor: pointer;
+  min-height: 200px;
+  text-align: left;
+}
+
+.city-name,
+.city-alias {
+  grid-area: 1 / 1;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.city-name {
+  color: #fff;
+  white-space: pre-line;
+  /* desfase de tintas: magenta y cian corridos como una impresión mal registrada */
+  text-shadow: -3px 0 0 rgba(255, 30, 150, 0.85), 3px 0 0 rgba(0, 220, 255, 0.75);
+}
+
+.city-name.is-off {
+  opacity: 0;
+  transform: scale(0.9) translateY(20px);
+  filter: blur(10px);
+}
+
+.city-alias {
+  color: var(--accent-color);
+  opacity: 0;
+  transform: scale(1.1) translateY(-20px);
+  filter: blur(10px);
+}
+
+.city-alias.is-on {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.city-loading {
+  position: absolute;
+  left: 50%;
+  bottom: 14vh;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  color: var(--text-secondary);
+}
+
+.city-loading-bar {
+  width: 160px;
+  height: 1px;
+  background: var(--border-dim);
+  overflow: hidden;
+}
+
+.city-loading-bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent-color);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.city-progress {
+  position: absolute;
+  right: 2.2vw;
+  top: 30vh;
+  width: 1px;
+  height: 40vh;
+  background: var(--border-dim);
+  z-index: 2;
+}
+
+.city-progress i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent-color);
+  transform-origin: top;
+}
+
+.city-stage .scroll-indicator {
+  z-index: 2;
+}
+
+@media (max-width: 768px) {
+  .city-track {
+    height: 440vh;
+  }
+
+  .city-stop {
+    right: 5vw;
+    bottom: 16vh;
+  }
+
+  .city-progress {
+    display: none;
+  }
+}
+
+.city-hero-content .hero-subtitle,
+.city-hero-content .hero-role,
+.city-hero-content .location {
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.9);
+}

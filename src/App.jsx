@@ -1,15 +1,16 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, Link } from 'react-router-dom';
 import Loader from './components/Loader';
 import Header from './components/Header';
-import Hero from './components/Hero';
+import HeroCity from './components/HeroCity';
 import ContactModal from './components/ContactModal';
 import CategoryView from './components/CategoryView';
+import WorkAreas from './components/WorkAreas';
 import CustomCursor from './components/CustomCursor';
-import WaterRipple from './components/WaterRipple';
+// three.js pesa ~480 kB: el efecto de ondas se carga aparte, sin demorar la portada
+const WaterRipple = lazy(() => import('./components/WaterRipple'));
 import useSmoothScroll from './hooks/useSmoothScroll';
 import useScrollReveal from './hooks/useScrollReveal';
-import { CATEGORIES_ORDER, CATEGORIES_CONFIG } from './utils/categories';
 import './index.css';
 
 // Scroll reset component
@@ -29,6 +30,10 @@ function AppContent() {
     const [currentLang, setCurrentLang] = useState('es');
     const [showContactModal, setShowContactModal] = useState(false);
     const location = useLocation();
+
+    useEffect(() => {
+        document.documentElement.lang = currentLang;
+    }, [currentLang]);
 
     // Initialize global hooks
     useSmoothScroll();
@@ -83,7 +88,7 @@ function AppContent() {
         <>
             <ScrollToTop />
             <CustomCursor />
-            <WaterRipple />
+            <Suspense fallback={null}><WaterRipple /></Suspense>
 
             {isLoading && <Loader onComplete={handleLoaderComplete} />}
 
@@ -129,47 +134,9 @@ function HomePage({ currentLang, onContactClick }) {
 
     return (
         <>
-            <Hero currentLang={currentLang} />
+            <HeroCity currentLang={currentLang} />
 
-            {/* Glass UI Transition Divider */}
-            <div className="glass-divider">
-                <div className="glass-divider-inner">
-                    <div className="glass-line"></div>
-                    <div className="glass-dot"></div>
-                    <div className="glass-dot"></div>
-                    <div className="glass-dot"></div>
-                    <div className="glass-line"></div>
-                </div>
-            </div>
-
-            <section className="projects-container" id="projects-start">
-                <div className="projects-layout">
-                    <div className="projects-sidebar">
-                        <h3 className="section-title heavy-title sticky-title">
-                            {currentLang === 'es' ? 'ÁREAS DE TRABAJO' : 'WORK AREAS'}
-                        </h3>
-                    </div>
-                    <div className="projects-list" id="dynamic-categories-list">
-                        {CATEGORIES_ORDER.map(key => {
-                            const data = CATEGORIES_CONFIG[key];
-                            return (
-                                <Link
-                                    to={`/category/${key}?p=0`}
-                                    key={key}
-                                    className="project-item interactive-card link-transition"
-                                >
-                                    <div className="project-media">
-                                        <img src={data.img} alt={data.title} loading="lazy" />
-                                    </div>
-                                    <div className="project-info">
-                                        <h3>{data.title}</h3>
-                                    </div>
-                                </Link>
-                            );
-                        })}
-                    </div>
-                </div>
-            </section>
+            <WorkAreas currentLang={currentLang} />
 
             <section className="cv-section">
                 <div className="cv-header">
