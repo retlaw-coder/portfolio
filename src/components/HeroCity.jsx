@@ -1,15 +1,33 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { CATEGORIES_CONFIG } from '../utils/categories';
 import './HeroCity.css';
 
 // Recorrido prerenderizado en Blender: una imagen cada 8 cuadros del 0 al 1200.
 // El scroll elige el cuadro. Sin fundido entre cuadros: avanza a saltos, como animación de historieta.
-// Versión actual: ciudad Spider-Verse (Eevee, AVIF). Con ?ciudad=v1 se ve la versión anterior (Cycles, WebP).
+// Versión actual: ciudad blanca con un edificio destacado por categoría (Eevee, AVIF).
+// Otras versiones: ?ciudad=sv (Spider-Verse) y ?ciudad=v1 (la primera, Cycles).
 const FRAME_STEP = 8;
 const FRAME_LAST = 1200;
 const FRAMES = Array.from({ length: FRAME_LAST / FRAME_STEP + 1 }, (_, i) => i * FRAME_STEP);
-const FRAME_SET = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('ciudad') === 'v1'
-    ? { dir: 'recorrido', ext: 'webp' }
-    : { dir: 'recorrido-sv', ext: 'avif' };
+const SETS = {
+    blanca: { dir: 'recorrido-blanca', ext: 'avif' },
+    sv: { dir: 'recorrido-sv', ext: 'avif' },
+    v1: { dir: 'recorrido', ext: 'webp' },
+};
+const SET_KEY = (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('ciudad')) || 'blanca';
+const FRAME_SET = SETS[SET_KEY] || SETS.blanca;
+const IS_BLANCA = FRAME_SET === SETS.blanca;
+
+// Un edificio por categoría, en el orden del recorrido (cuadros según ciudad_blanca/build_cb.py)
+const STOPS = [
+    { key: 'editing', building: 'Teatro Argentino', from: 0, to: 229 },
+    { key: 'ai-videos', building: 'Grand Brizzo', from: 230, to: 429 },
+    { key: 'apps', building: 'Legislatura', from: 430, to: 639 },
+    { key: 'drawing', building: 'MAM', from: 640, to: 839 },
+    { key: 'design', building: 'Colegio San José', from: 840, to: 1039 },
+    { key: '3d', building: 'Palacio Municipal', from: 1040, to: 1200 },
+];
 const frameUrl = (f) => `${import.meta.env.BASE_URL}assets/${FRAME_SET.dir}/f_${String(f).padStart(4, '0')}.${FRAME_SET.ext}`;
 
 // orden de carga: primero el cuadro de portada, después cada vez más denso (16, 8, 4, 2, 1)
@@ -31,6 +49,7 @@ export default function HeroCity({ currentLang }) {
     const [ready, setReady] = useState(false);
     const [progress, setProgress] = useState(0);
     const [stageOut, setStageOut] = useState(0);
+    const [shownFrame, setShownFrame] = useState(0); // cuadro que se ve: el rótulo lo sigue
     const [showRetlaw, setShowRetlaw] = useState(false);
 
     useEffect(() => {
@@ -123,6 +142,7 @@ export default function HeroCity({ currentLang }) {
             const a = nearestLoaded(f, -1);
             if (a < 0) return;
             draw(images[a], 1, zoom, ox, oy);
+            setShownFrame(FRAMES[f]);
         };
         loop();
 
@@ -142,6 +162,11 @@ export default function HeroCity({ currentLang }) {
 
     const titleOut = Math.min(1, progress / 0.12);
     const es = currentLang === 'es';
+    const frameNow = shownFrame;
+    const stopIdx = IS_BLANCA ? STOPS.findIndex((s) => frameNow >= s.from && frameNow <= s.to + 0.5) : -1;
+    const stop = stopIdx >= 0 ? STOPS[stopIdx] : null;
+    const showStop = stop && progress > 0.07 && stageOut < 0.5;
+    const cat = stop ? CATEGORIES_CONFIG[stop.key] : null;
 
     return (
         <section className="city-track" ref={trackRef}>
@@ -150,8 +175,19 @@ export default function HeroCity({ currentLang }) {
                 style={{ opacity: 1 - stageOut, visibility: stageOut >= 1 ? 'hidden' : 'visible' }}
             >
                 <canvas ref={canvasRef} className={`city-canvas ${ready ? 'is-ready' : ''}`} />
-                <div className="city-vignette" />
-                <div className="city-halftone" aria-hidden="true" />
+                <div className={`city-vignette ${IS_BLANCA ? 'is-light' : ''}`} />
+                {!IS_BLANCA && <div className="city-halftone" aria-hidden="true" />}
+
+                {showStop && cat && (
+                    <Link key={stop.key} to={`/category/${stop.key}?p=0`} className="city-stop">
+                        <span className="city-stop-num">
+                            {String(stopIdx + 1).padStart(2, '0')}<small>/{String(STOPS.length).padStart(2, '0')}</small>
+                        </span>
+                        <span className="city-stop-title">{es ? cat.title : cat.title_en}</span>
+                        <span className="city-stop-building">{stop.building}</span>
+                        <span className="city-stop-cta">{es ? 'Ver proyectos' : 'See projects'} →</span>
+                    </Link>
+                )}
 
                 {!ready && (
                     <div className="city-loading">

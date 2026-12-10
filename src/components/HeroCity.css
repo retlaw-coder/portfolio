@@ -171,3 +171,84 @@
 .city-hero-content .location {
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.9);
 }
+
+/* ciudad blanca: viñeta más suave (la ciudad es clara) */
+.city-vignette.is-light {
+  background:
+    linear-gradient(to right, rgba(5, 5, 5, 0.72), rgba(5, 5, 5, 0.25) 32%, transparent 50%),
+    linear-gradient(to bottom, transparent 75%, rgba(5, 5, 5, 0.45));
+}
+
+/* rótulo de categoría por edificio, estilo cartela de historieta */
+.city-stop {
+  position: absolute;
+  left: clamp(18px, 5vw, 72px);
+  bottom: clamp(70px, 12vh, 130px);
+  z-index: 3;
+  display: grid;
+  gap: 2px;
+  min-width: 240px;
+  max-width: 340px;
+  padding: 14px 18px 12px;
+  background: #ffdf3d;
+  color: #0d0b12;
+  border: 3px solid #0d0b12;
+  box-shadow: 6px 6px 0 #0d0b12;
+  transform: rotate(-1.2deg);
+  text-decoration: none;
+  animation: city-stop-in 0.38s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+.city-stop:hover,
+.city-stop:focus-visible {
+  box-shadow: 9px 9px 0 #0d0b12;
+  transform: rotate(-1.2deg) translate(-2px, -2px);
+}
+
+.city-stop-num {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+}
+
+.city-stop-num small {
+  opacity: 0.6;
+}
+
+.city-stop-title {
+  font-family: var(--font-display, inherit);
+  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.city-stop-building {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.city-stop-cta {
+  margin-top: 6px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+@keyframes city-stop-in {
+  from { opacity: 0; transform: rotate(-4deg) translateY(18px) scale(0.92); }
+  to { opacity: 1; transform: rotate(-1.2deg); }
+}
+
+@media (max-width: 768px) {
+  .city-stop {
+    min-width: 0;
+    max-width: calc(100vw - 48px);
+    bottom: 84px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .city-stop { animation: none; }
+}
