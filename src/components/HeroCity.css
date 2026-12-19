@@ -179,76 +179,123 @@
     linear-gradient(to bottom, transparent 75%, rgba(5, 5, 5, 0.45));
 }
 
-/* rótulo de categoría por edificio, estilo cartela de historieta */
+/* rótulo de categoría: grande, se lee de un vistazo */
 .city-stop {
   position: absolute;
-  left: clamp(18px, 5vw, 72px);
-  bottom: clamp(70px, 12vh, 130px);
+  left: clamp(18px, 5vw, 80px);
+  bottom: clamp(60px, 11vh, 120px);
   z-index: 3;
   display: grid;
-  gap: 2px;
-  min-width: 240px;
-  max-width: 340px;
-  padding: 14px 18px 12px;
-  background: #ffdf3d;
-  color: #0d0b12;
-  border: 3px solid #0d0b12;
-  box-shadow: 6px 6px 0 #0d0b12;
-  transform: rotate(-1.2deg);
-  text-decoration: none;
-  animation: city-stop-in 0.38s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
-}
-
-.city-stop:hover,
-.city-stop:focus-visible {
-  box-shadow: 9px 9px 0 #0d0b12;
-  transform: rotate(-1.2deg) translate(-2px, -2px);
+  justify-items: start;
+  gap: 10px;
+  max-width: min(92vw, 900px);
+  pointer-events: none;
 }
 
 .city-stop-num {
-  font-family: var(--font-mono, monospace);
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
+  font-family: var(--font-mono);
+  font-size: clamp(0.85rem, 1.1vw, 1rem);
+  letter-spacing: 0.12em;
+  color: #0d0b12;
+  background: #fff;
+  padding: 4px 10px;
+  border: 2px solid #0d0b12;
+  animation: city-stop-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
 }
 
 .city-stop-num small {
-  opacity: 0.6;
+  font-size: inherit;
+  opacity: 0.55;
 }
 
 .city-stop-title {
-  font-family: var(--font-display, inherit);
-  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
-  font-weight: 900;
-  line-height: 1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 8vw, 7.5rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
-}
-
-.city-stop-building {
-  font-size: 0.95rem;
-  font-weight: 600;
+  color: #0d0b12;
+  background: #ffdf3d;
+  padding: 0.08em 0.22em 0.12em;
+  border: 4px solid #0d0b12;
+  box-shadow: 10px 10px 0 #0d0b12;
+  animation: city-stop-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.15) 0.05s both;
 }
 
 .city-stop-cta {
-  margin-top: 6px;
-  font-family: var(--font-mono, monospace);
-  font-size: 0.78rem;
+  pointer-events: auto;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: clamp(0.85rem, 1vw, 1rem);
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  color: #fff;
+  background: #0d0b12;
+  padding: 12px 18px;
+  border: 2px solid #0d0b12;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  animation: city-stop-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.15) 0.12s both;
+}
+
+.city-stop-cta:hover,
+.city-stop-cta:focus-visible {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 #ffdf3d;
 }
 
 @keyframes city-stop-in {
-  from { opacity: 0; transform: rotate(-4deg) translateY(18px) scale(0.92); }
-  to { opacity: 1; transform: rotate(-1.2deg); }
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* nombre del edificio al pasar el mouse */
+.city-canvas.is-pointing {
+  cursor: pointer;
+}
+
+.city-hover {
+  position: absolute;
+  z-index: 4;
+  display: grid;
+  gap: 2px;
+  padding: 8px 12px;
+  transform: translate(16px, -50%);
+  background: #0d0b12;
+  color: #fff;
+  border-left: 4px solid #ffdf3d;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.city-hover b {
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
+.city-hover span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #ffdf3d;
 }
 
 @media (max-width: 768px) {
   .city-stop {
-    min-width: 0;
-    max-width: calc(100vw - 48px);
-    bottom: 84px;
+    bottom: 80px;
+  }
+  .city-stop-title {
+    box-shadow: 6px 6px 0 #0d0b12;
+    border-width: 3px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .city-stop { animation: none; }
+  .city-stop-num,
+  .city-stop-title,
+  .city-stop-cta { animation: none; }
 }

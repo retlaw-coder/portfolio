@@ -163,6 +163,9 @@ export default function CategoryView({ currentLang }) {
                 </div>
 
                 <aside className="pp-notes">
+                    {config.intro && (
+                        <p className="pp-intro">{es ? config.intro : (config.intro_en || config.intro)}</p>
+                    )}
                     <p className="pp-caption">{desc}</p>
 
                     {currentProject.stack?.length > 0 && (

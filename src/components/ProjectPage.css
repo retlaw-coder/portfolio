@@ -315,6 +315,16 @@
   gap: 26px;
 }
 
+/* Contexto de la categoría: cifras que respaldan el CV */
+.pp-intro {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  opacity: 0.8;
+}
+
 .pp-caption {
   margin: 0;
   padding: 20px 22px;

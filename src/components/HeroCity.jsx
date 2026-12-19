@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { CATEGORIES_CONFIG } from '../utils/categories';
 import './HeroCity.css';
 
@@ -24,7 +24,7 @@ const STOPS = [
     { key: 'editing', building: 'Teatro Argentino', from: 0, to: 229 },
     { key: 'ai-videos', building: 'Grand Brizzo', from: 230, to: 429 },
     { key: 'apps', building: 'Legislatura', from: 430, to: 639 },
-    { key: 'drawing', building: 'MAM', from: 640, to: 839 },
+    { key: 'drawing', building: 'MAM · Museo de Arte Municipal', from: 640, to: 839 },
     { key: 'design', building: 'Colegio San José', from: 840, to: 1039 },
     { key: '3d', building: 'Palacio Municipal', from: 1040, to: 1200 },
 ];
@@ -51,6 +51,8 @@ export default function HeroCity({ currentLang }) {
     const [stageOut, setStageOut] = useState(0);
     const [shownFrame, setShownFrame] = useState(0); // cuadro que se ve: el rótulo lo sigue
     const [showRetlaw, setShowRetlaw] = useState(false);
+    const [hover, setHover] = useState(null); // { name, cat, x, y } del edificio bajo el mouse
+    const navigate = useNavigate();
 
     useEffect(() => {
         let alive = true;
@@ -81,10 +83,30 @@ export default function HeroCity({ currentLang }) {
         };
         for (let k = 0; k < 4; k++) loadNext();
 
+        // mapa de edificios por cuadro (grilla de rayos desde la cámara, ver ciudad_blanca/hovermap.py)
+        let bmap = null;
+        if (IS_BLANCA) {
+            fetch(`${import.meta.env.BASE_URL}assets/recorrido-blanca/edificios.json`)
+                .then((r) => r.json())
+                .then((m) => {
+                    m.cells = m.frames.map((rle) => {
+                        const a = new Uint8Array(m.w * m.h);
+                        for (let i = 0, k = 0; i < rle.length; i += 2) { a.fill(rle[i], k, k + rle[i + 1]); k += rle[i + 1]; }
+                        return a;
+                    });
+                    bmap = m;
+                })
+                .catch(() => {});
+        }
+        const shown = { i: 0, x: 0, y: 0, w: 1, h: 1, dpr: 1 };
+        const pointer = { x: -1, y: -1, inside: false };
+        let lastHover = '';
+
         // tamaño del canvas acorde a la pantalla (tope 2x)
         let W = 0, H = 0;
         const resize = () => {
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            shown.dpr = dpr;
             W = canvas.width = Math.round(window.innerWidth * dpr);
             H = canvas.height = Math.round(window.innerHeight * dpr);
             dirty = true;
@@ -103,6 +125,7 @@ export default function HeroCity({ currentLang }) {
             const w = img.naturalWidth * s, h = img.naturalHeight * s;
             ctx.globalAlpha = alpha;
             ctx.drawImage(img, (W - w) / 2 + ox, (H - h) / 2 + oy, w, h);
+            Object.assign(shown, { x: (W - w) / 2 + ox, y: (H - h) / 2 + oy, w, h });
         };
 
         let smooth = 0, out = 0, lastKey = '';
@@ -142,13 +165,35 @@ export default function HeroCity({ currentLang }) {
             const a = nearestLoaded(f, -1);
             if (a < 0) return;
             draw(images[a], 1, zoom, ox, oy);
+            shown.i = a;
             setShownFrame(FRAMES[f]);
+            pick();
+        };
+
+        // qué edificio hay bajo el mouse en el cuadro que se ve
+        const pick = () => {
+            let hit = null;
+            if (bmap && pointer.inside && bmap.cells[shown.i]) {
+                const u = (pointer.x * shown.dpr - shown.x) / shown.w;
+                const v = (pointer.y * shown.dpr - shown.y) / shown.h;
+                if (u >= 0 && u < 1 && v >= 0 && v < 1) {
+                    const id = bmap.cells[shown.i][Math.floor(v * bmap.h) * bmap.w + Math.floor(u * bmap.w)];
+                    if (id) hit = { name: bmap.names[id - 1], cat: STOPS[id - 1].key, x: pointer.x, y: pointer.y };
+                }
+            }
+            const k = hit ? `${hit.name}|${Math.round(hit.x)}|${Math.round(hit.y)}` : '';
+            if (k !== lastHover) { lastHover = k; setHover(hit); }
         };
         loop();
 
         const onMouse = (e) => {
             mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
             mouse.y = (e.clientY / window.innerHeight) * 2 - 1;
+            const cr = canvas.getBoundingClientRect();
+            pointer.x = e.clientX - cr.left; pointer.y = e.clientY - cr.top;
+            const over = document.elementFromPoint(e.clientX, e.clientY);
+            pointer.inside = !!over && (over === canvas || over.classList.contains('city-vignette'));
+            pick();
         };
         window.addEventListener('mousemove', onMouse);
 
@@ -174,19 +219,31 @@ export default function HeroCity({ currentLang }) {
                 className="city-stage"
                 style={{ opacity: 1 - stageOut, visibility: stageOut >= 1 ? 'hidden' : 'visible' }}
             >
-                <canvas ref={canvasRef} className={`city-canvas ${ready ? 'is-ready' : ''}`} />
+                <canvas
+                    ref={canvasRef}
+                    className={`city-canvas ${ready ? 'is-ready' : ''} ${hover ? 'is-pointing' : ''}`}
+                    onClick={() => hover && navigate(`/category/${hover.cat}?p=0`)}
+                />
                 <div className={`city-vignette ${IS_BLANCA ? 'is-light' : ''}`} />
                 {!IS_BLANCA && <div className="city-halftone" aria-hidden="true" />}
 
                 {showStop && cat && (
-                    <Link key={stop.key} to={`/category/${stop.key}?p=0`} className="city-stop">
+                    <div key={stop.key} className="city-stop">
                         <span className="city-stop-num">
-                            {String(stopIdx + 1).padStart(2, '0')}<small>/{String(STOPS.length).padStart(2, '0')}</small>
+                            {String(stopIdx + 1).padStart(2, '0')}<small> / {String(STOPS.length).padStart(2, '0')}</small>
                         </span>
-                        <span className="city-stop-title">{es ? cat.title : cat.title_en}</span>
-                        <span className="city-stop-building">{stop.building}</span>
-                        <span className="city-stop-cta">{es ? 'Ver proyectos' : 'See projects'} →</span>
-                    </Link>
+                        <h2 className="city-stop-title">{es ? cat.title : cat.title_en}</h2>
+                        <Link to={`/category/${stop.key}?p=0`} className="city-stop-cta">
+                            {es ? 'Ver proyectos' : 'See projects'} <span aria-hidden="true">→</span>
+                        </Link>
+                    </div>
+                )}
+
+                {hover && (
+                    <div className="city-hover" style={{ left: hover.x, top: hover.y }} aria-hidden="true">
+                        <b>{hover.name}</b>
+                        <span>{es ? CATEGORIES_CONFIG[hover.cat].title : CATEGORIES_CONFIG[hover.cat].title_en}</span>
+                    </div>
                 )}
 
                 {!ready && (

@@ -131,6 +131,7 @@ function AppContent() {
 function HomePage({ currentLang, onContactClick }) {
     const [adobeOpen, setAdobeOpen] = useState(false);
     const [aiToolsOpen, setAiToolsOpen] = useState(false);
+    const es = currentLang === 'es';
 
     return (
         <>
@@ -143,12 +144,18 @@ function HomePage({ currentLang, onContactClick }) {
                     <h2>// ABOUT_ME</h2>
                     <span className="cv-id">ID:2026 v3.1</span>
                 </div>
+                <p className="cv-intro">
+                    {es
+                        ? 'Soy editor de video y diseñador multimedia en Buenos Aires. Edito anuncios, contenido para redes y videos inmobiliarios, produzco anuncios con IA generativa y también diseño y programo apps web. Trabajo de forma remota, en español e inglés (C2).'
+                        : "I'm a video editor and multimedia designer based in Buenos Aires. I edit ads, social media content and real estate videos, produce ads with generative AI, and also design and build web apps. I work remotely, in English (C2) and Spanish."}
+                </p>
                 <div className="cv-grid">
                     <div className="cv-col">
                         <h4 className="cv-label">STACK_TOOLS</h4>
                         <ul className="tech-list">
-                            <li><span>BLENDER</span> <span className="level">//// ADV</span></li>
-                            
+                            <li><span>DAVINCI RESOLVE</span></li>
+                            <li><span>BLENDER</span></li>
+
                             {/* Adobe Dropdown */}
                             <li className={`tech-dropdown-item ${adobeOpen ? 'open' : ''}`}>
                                 <button
@@ -158,14 +165,13 @@ function HomePage({ currentLang, onContactClick }) {
                                     aria-expanded={adobeOpen}
                                 >
                                     <span>Adobe <span className="dropdown-caret">{adobeOpen ? '▾' : '▸'}</span></span>
-                                    <span className="level">//// EXP</span>
                                 </button>
                                 {adobeOpen && (
                                     <ul className="tech-sublist">
-                                        <li><span>PHOTOSHOP</span> <span className="level">//// EXP</span></li>
-                                        <li><span>PREMIERE</span> <span className="level">/// ADV</span></li>
-                                        <li><span>AFTER EFFECTS</span> <span className="level">/// INT</span></li>
-                                        <li><span>ILLUSTRATOR</span> <span className="level">/// ADV</span></li>
+                                        <li><span>PREMIERE PRO</span></li>
+                                        <li><span>AFTER EFFECTS</span></li>
+                                        <li><span>PHOTOSHOP</span></li>
+                                        <li><span>ILLUSTRATOR</span></li>
                                     </ul>
                                 )}
                             </li>
@@ -179,44 +185,45 @@ function HomePage({ currentLang, onContactClick }) {
                                     aria-expanded={aiToolsOpen}
                                 >
                                     <span>AI TOOLS <span className="dropdown-caret">{aiToolsOpen ? '▾' : '▸'}</span></span>
-                                    <span className="level">/// ADV</span>
                                 </button>
                                 {aiToolsOpen && (
                                     <ul className="tech-sublist">
-                                        <li><span>SEEDANCE</span> <span className="level">/// ADV</span></li>
-                                        <li><span>KLING</span> <span className="level">/// ADV</span></li>
-                                        <li><span>GOOGLE FLOW STUDIO</span> <span className="level">/// ADV</span></li>
-                                        <li><span>HIGGSFIELD</span> <span className="level">/// ADV</span></li>
-                                        <li><span>SUNO</span> <span className="level">/// ADV</span></li>
-                                        <li><span>ELEVEN LABS</span> <span className="level">/// ADV</span></li>
+                                        <li><span>KLING</span></li>
+                                        <li><span>HIGGSFIELD</span></li>
+                                        <li><span>SEEDANCE</span></li>
+                                        <li><span>GOOGLE FLOW STUDIO</span></li>
+                                        <li><span>ELEVEN LABS</span></li>
+                                        <li><span>SUNO</span></li>
                                     </ul>
                                 )}
                             </li>
 
-                            <li><span>JS, HTML, CSS</span> <span className="level">//// ADV</span></li>
-                            <li><span>NEXT.JS / REACT</span> <span className="level">/// ADV</span></li>
-                            <li><span>FIGMA</span> <span className="level">/// ADV</span></li>
+                            <li><span>JS / TS, HTML, CSS</span></li>
+                            <li><span>REACT / NEXT.JS</span></li>
+                            <li><span>FIGMA</span></li>
                         </ul>
-                        <p className="stack-legend" title="EXP = Expert | ADV = Advanced | INT = Intermediate">
-                            <span>EXP</span> Expert&nbsp;&nbsp;<span>ADV</span> Advanced&nbsp;&nbsp;<span>INT</span> Intermediate
-                        </p>
                     </div>
 
                     <div className="cv-col">
                         <h4 className="cv-label">HISTORIAL_LOG</h4>
                         <div className="cv-entry">
-                            <span className="year">/// 2025 - 2026</span>
-                            <p>{currentLang === 'es' ? 'Filmmaker & Video Editor' : 'Filmmaker & Video Editor'}</p>
-                            <small>Yacoub Real Estate, La Plata</small>
+                            <span className="year">/// {es ? 'FEB - AGO 2026' : 'FEB - AUG 2026'}</span>
+                            <p>Filmmaker & Video Editor</p>
+                            <small>Yacoub Developers ({es ? 'desarrolladora inmobiliaria' : 'real estate developer'}), Buenos Aires</small>
                         </div>
                         <div className="cv-entry">
-                            <span className="year">/// 2023 - PRES.</span>
-                            <p>{currentLang === 'es' ? 'Diseñador & Desarrollador Freelance' : 'Freelance Designer & Developer'}</p>
-                            <small>Global Remote</small>
+                            <span className="year">/// {es ? 'SEP 2022 - HOY' : 'SEP 2022 - PRESENT'}</span>
+                            <p>{es ? 'Editor de Video & Diseñador Multimedia Freelance' : 'Freelance Video Editor & Multimedia Designer'}</p>
+                            <small>{es ? 'Remoto · clientes en Argentina, Países Bajos y EE. UU.' : 'Remote · clients in Argentina, the Netherlands and the US'}</small>
                         </div>
                         <div className="cv-entry">
-                            <span className="year">/// 2020 - PRES.</span>
-                            <p>{currentLang === 'es' ? 'Licenciatura en Diseño Multimedia' : 'Multimedia Design Degree'}</p>
+                            <span className="year">/// 2021 - 2025</span>
+                            <p>{es ? 'Ayudante de Cátedra, Desarrollo de Juegos y Diseño Interactivo' : 'Teaching Assistant, Game Development & Interactive Design'}</p>
+                            <small>{es ? 'Facultad de Artes, UNLP · más de 300 estudiantes' : 'Facultad de Artes, UNLP · 300+ students'}</small>
+                        </div>
+                        <div className="cv-entry">
+                            <span className="year">/// {es ? '80% APROBADO' : '80% COMPLETED'}</span>
+                            <p>{es ? 'Diseño Multimedial' : 'Multimedia Design'}</p>
                             <small>Universidad Nacional de La Plata</small>
                         </div>
                     </div>
@@ -224,8 +231,13 @@ function HomePage({ currentLang, onContactClick }) {
                     <div className="cv-col action-col">
                         <h4 className="cv-label">INITIATE_CONTACT</h4>
                         <p className="contact-text">
-                            {currentLang === 'es' ? 'Disponible para nuevos desafíos.' : 'Available for new challenges.'}
+                            {es ? 'Disponible para trabajo remoto.' : 'Available for remote work.'}
                         </p>
+                        <ul className="contact-links">
+                            <li><a href="mailto:waltercustodio.dm@gmail.com">waltercustodio.dm@gmail.com</a></li>
+                            <li><a href="https://www.linkedin.com/in/walter-custodio-95a1b6217/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+                            <li><a href={`${import.meta.env.BASE_URL}CV_EN.pdf`} target="_blank" rel="noopener noreferrer">{es ? 'Descargar CV (PDF) ↓' : 'Download CV (PDF) ↓'}</a></li>
+                        </ul>
                         <button
                             className="contact-btn-red interactive-btn open-contact-trigger"
                             aria-label={currentLang === 'es' ? 'Iniciar nuevo proyecto' : 'Start a new project'}
