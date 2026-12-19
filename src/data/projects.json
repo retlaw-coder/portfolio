@@ -6,15 +6,9 @@
     "title_en": "The Best Burgers – POS System",
     "subtitle": "Sistema de Punto de Venta",
     "subtitle_en": "Point of Sale System",
-    "desc": "POS a medida para una hamburguesería que reemplazó las comandas en papel: el local pasó de 2 personas tomando pedidos a 1. Incluye pedidos en tiempo real, panel de cocina, caja con filtros por período, impresión de comandas y recibos, pagos divididos y reportes de ventas. El panel de administración funciona como app de escritorio con Electron.",
-    "desc_en": "Custom POS for a burger restaurant that replaced handwritten tickets: order-taking went from 2 people to 1. Includes real-time orders, a kitchen display, a cash register with period filters, ticket and receipt printing, split payments and sales reports. The admin panel runs as a desktop app built with Electron.",
-    "stack": [
-      "Next.js",
-      "TypeScript",
-      "Supabase",
-      "Electron",
-      "Tailwind CSS"
-    ],
+    "desc": "POS completo desarrollado a medida para hamburguesería. Gestión de pedidos en tiempo real, panel de cocina, módulo de caja con filtros por período, impresión térmica de comandas y recibos, pagos divididos y reportes de ventas. Empaquetado como app de escritorio con Electron para el panel admin.",
+    "desc_en": "Custom-built full POS system for a burger restaurant. Real-time order management, kitchen display panel, cash register module with period filters, thermal printing for kitchen commands and receipts, split payments, and sales reports. Packaged as a desktop app with Electron for the admin panel.",
+    "stack": ["Next.js", "TypeScript", "Supabase", "Electron", "Tailwind CSS"],
     "assets": [
       {
         "type": "video",
@@ -50,13 +44,9 @@
     "title_en": "Asistente Restó",
     "subtitle": "App de gestión para restaurantes",
     "subtitle_en": "Restaurant Management App",
-    "desc": "Aplicación web para la gestión operativa de restaurantes, hoy en uso en 2 restaurantes. Interfaz pensada para tablet, con flujos que agilizan el trabajo del personal de sala.",
-    "desc_en": "Web app for restaurant operations, currently in use at 2 restaurants. Tablet-first interface with flows that speed up front-of-house work.",
-    "stack": [
-      "React",
-      "JavaScript",
-      "CSS"
-    ],
+    "desc": "Aplicación web para asistir la gestión operativa de restaurantes. Interfaz optimizada para uso en tablet, con flujos diseñados para agilizar el trabajo del personal de sala.",
+    "desc_en": "Web application for restaurant operational management. Interface optimized for tablet use, with flows designed to streamline front-of-house staff workflows.",
+    "stack": ["React", "JavaScript", "CSS"],
     "external_link": "https://asistente-resto.vercel.app/",
     "assets": [
       {
@@ -351,12 +341,12 @@
   {
     "id": "12",
     "category": "editing",
-    "title": "Yacoub Developers · Spot I",
-    "title_en": "Yacoub Developers · Spot I",
-    "subtitle": "Edición / Color / Sonido",
-    "subtitle_en": "Editing / Color / Sound",
-    "desc": "Spot para Yacoub Developers, desarrolladora inmobiliaria de Buenos Aires. Es parte de los más de 100 videos que edité para la empresa en 7 meses, cada uno entregado dentro de las 48 horas del rodaje. Edición, corrección de color y diseño sonoro.",
-    "desc_en": "Spot for Yacoub Developers, a real estate developer in Buenos Aires. Part of the 100+ videos I edited for the company in 7 months, each delivered within 48 hours of the shoot. Editing, color grading and sound design.",
+    "title": "Spot Inmobiliario I",
+    "title_en": "Commercial Real Estate Spot I",
+    "subtitle": "Edición / Dron & 3D",
+    "subtitle_en": "Editing / Drone & 3D",
+    "desc": "Post-producción integral de video adaptada para clientes comerciales y del sector inmobiliario. Estos proyectos demuestran un flujo de trabajo completo, destacando la integración de elementos 3D con grabaciones de drones, motion graphics dinámicos, corrección de color profesional y diseño sonoro personalizado para entregar contenido visual pulido en múltiples plataformas.",
+    "desc_en": "End-to-end video post-production tailored for real estate and commercial clients. These projects demonstrate a comprehensive editing pipeline, featuring the integration of 3D assets with real-world drone footage, dynamic motion graphics, professional color grading, and custom sound design to deliver polished, cross-platform visual content.",
     "stack": [
       "Premiere",
       "After Effects",
@@ -373,12 +363,12 @@
   {
     "id": "13",
     "category": "editing",
-    "title": "Yacoub Developers · Spot II",
-    "title_en": "Yacoub Developers · Spot II",
+    "title": "Spot Inmobiliario II",
+    "title_en": "Commercial Real Estate Spot II",
     "subtitle": "Motion Graphics / Color Grading",
     "subtitle_en": "Motion Graphics / Color Grading",
-    "desc": "Spot para Yacoub Developers, desarrolladora inmobiliaria de Buenos Aires. Es parte de los más de 100 videos que edité para la empresa en 7 meses, cada uno entregado dentro de las 48 horas del rodaje. Foco en motion graphics y corrección de color para presentar la propiedad.",
-    "desc_en": "Spot for Yacoub Developers, a real estate developer in Buenos Aires. Part of the 100+ videos I edited for the company in 7 months, each delivered within 48 hours of the shoot. Focused on motion graphics and color grading to present the property.",
+    "desc": "Post-producción integral de video adaptada para clientes comerciales y del sector inmobiliario. Estos proyectos demuestran un flujo de trabajo completo, destacando la integración de elementos 3D con grabaciones de drones, motion graphics dinámicos, corrección de color profesional y diseño sonoro personalizado para entregar contenido visual pulido en múltiples plataformas.",
+    "desc_en": "End-to-end video post-production tailored for real estate and commercial clients. These projects demonstrate a comprehensive editing pipeline, featuring the integration of 3D assets with real-world drone footage, dynamic motion graphics, professional color grading, and custom sound design to deliver polished, cross-platform visual content.",
     "stack": [
       "Premiere",
       "After Effects",
@@ -395,12 +385,12 @@
   {
     "id": "14",
     "category": "editing",
-    "title": "Yacoub Developers · Spot III",
-    "title_en": "Yacoub Developers · Spot III",
+    "title": "Spot Inmobiliario III",
+    "title_en": "Commercial Real Estate Spot III",
     "subtitle": "Integración 3D / Sound Design",
     "subtitle_en": "3D Integration / Sound Design",
-    "desc": "Spot para Yacoub Developers, desarrolladora inmobiliaria de Buenos Aires. Es parte de los más de 100 videos que edité para la empresa en 7 meses, cada uno entregado dentro de las 48 horas del rodaje. Integración de elementos 3D sobre la filmación y diseño sonoro a medida.",
-    "desc_en": "Spot for Yacoub Developers, a real estate developer in Buenos Aires. Part of the 100+ videos I edited for the company in 7 months, each delivered within 48 hours of the shoot. 3D elements integrated into the footage, with custom sound design.",
+    "desc": "Post-producción integral de video adaptada para clientes comerciales y del sector inmobiliario. Estos proyectos demuestran un flujo de trabajo completo, destacando la integración de elementos 3D con grabaciones de drones, motion graphics dinámicos, corrección de color profesional y diseño sonoro personalizado para entregar contenido visual pulido en múltiples plataformas.",
+    "desc_en": "End-to-end video post-production tailored for real estate and commercial clients. These projects demonstrate a comprehensive editing pipeline, featuring the integration of 3D assets with real-world drone footage, dynamic motion graphics, professional color grading, and custom sound design to deliver polished, cross-platform visual content.",
     "stack": [
       "Premiere",
       "After Effects",
@@ -417,12 +407,12 @@
   {
     "id": "15",
     "category": "editing",
-    "title": "Yacoub Developers · Spot IV",
-    "title_en": "Yacoub Developers · Spot IV",
+    "title": "Spot Inmobiliario IV",
+    "title_en": "Commercial Real Estate Spot IV",
     "subtitle": "Post-Producción Completa",
     "subtitle_en": "Full Post-Production",
-    "desc": "Spot para Yacoub Developers, desarrolladora inmobiliaria de Buenos Aires. Es parte de los más de 100 videos que edité para la empresa en 7 meses, cada uno entregado dentro de las 48 horas del rodaje. Post-producción completa: edición, color, motion graphics, sonido y exportación para cada red.",
-    "desc_en": "Spot for Yacoub Developers, a real estate developer in Buenos Aires. Part of the 100+ videos I edited for the company in 7 months, each delivered within 48 hours of the shoot. Full post-production: edit, color, motion graphics, sound and export for each platform.",
+    "desc": "Post-producción integral de video adaptada para clientes comerciales y del sector inmobiliario. Estos proyectos demuestran un flujo de trabajo completo, destacando la integración de elementos 3D con grabaciones de drones, motion graphics dinámicos, corrección de color profesional y diseño sonoro personalizado para entregar contenido visual pulido en múltiples plataformas.",
+    "desc_en": "End-to-end video post-production tailored for real estate and commercial clients. These projects demonstrate a comprehensive editing pipeline, featuring the integration of 3D assets with real-world drone footage, dynamic motion graphics, professional color grading, and custom sound design to deliver polished, cross-platform visual content.",
     "stack": [
       "Premiere",
       "After Effects",
@@ -445,10 +435,7 @@
     "subtitle_en": "Logo Design",
     "desc": "Diseño de logotipo e identidad visual.",
     "desc_en": "Logo design and visual identity.",
-    "stack": [
-      "Illustrator",
-      "Branding"
-    ],
+    "stack": ["Illustrator", "Branding"],
     "assets": [
       {
         "type": "image",
@@ -466,10 +453,7 @@
     "subtitle_en": "Logo Design",
     "desc": "Diseño de logotipo e identidad visual.",
     "desc_en": "Logo design and visual identity.",
-    "stack": [
-      "Illustrator",
-      "Branding"
-    ],
+    "stack": ["Illustrator", "Branding"],
     "assets": [
       {
         "type": "image",
@@ -487,10 +471,7 @@
     "subtitle_en": "Logo Design",
     "desc": "Diseño de logotipo e identidad visual.",
     "desc_en": "Logo design and visual identity.",
-    "stack": [
-      "Illustrator",
-      "Branding"
-    ],
+    "stack": ["Illustrator", "Branding"],
     "assets": [
       {
         "type": "image",
@@ -508,10 +489,7 @@
     "subtitle_en": "Logo Design",
     "desc": "Diseño de logotipo e identidad visual.",
     "desc_en": "Logo design and visual identity.",
-    "stack": [
-      "Illustrator",
-      "Branding"
-    ],
+    "stack": ["Illustrator", "Branding"],
     "assets": [
       {
         "type": "image",
@@ -529,10 +507,7 @@
     "subtitle_en": "Logo Design",
     "desc": "Diseño de logotipo e identidad visual.",
     "desc_en": "Logo design and visual identity.",
-    "stack": [
-      "Illustrator",
-      "Branding"
-    ],
+    "stack": ["Illustrator", "Branding"],
     "assets": [
       {
         "type": "image",
@@ -550,10 +525,7 @@
     "subtitle_en": "Logo Design",
     "desc": "Diseño de logotipo e identidad visual.",
     "desc_en": "Logo design and visual identity.",
-    "stack": [
-      "Illustrator",
-      "Branding"
-    ],
+    "stack": ["Illustrator", "Branding"],
     "assets": [
       {
         "type": "image",
@@ -571,10 +543,7 @@
     "subtitle_en": "Logo Design",
     "desc": "Diseño de logotipo e identidad visual.",
     "desc_en": "Logo design and visual identity.",
-    "stack": [
-      "Illustrator",
-      "Branding"
-    ],
+    "stack": ["Illustrator", "Branding"],
     "assets": [
       {
         "type": "image",
@@ -592,12 +561,7 @@
     "subtitle_en": "Generative Video / AI Pipeline",
     "desc": "Animación experimental que combina técnicas de motion graphics con modelos de video generativo por inteligencia artificial.",
     "desc_en": "Experimental animation combining motion graphics techniques with generative AI video models.",
-    "stack": [
-      "Kling AI",
-      "Seedance",
-      "Higgsfield",
-      "After Effects"
-    ],
+    "stack": ["Kling AI", "Seedance", "Higgsfield", "After Effects"],
     "assets": [
       {
         "type": "video",
@@ -615,12 +579,7 @@
     "subtitle_en": "Social Media Reel / AI Motion",
     "desc": "Pieza audiovisual dinámica diseñada para alto impacto y retención, con personajes y animación generada por IA.",
     "desc_en": "Dynamic audiovisual piece engineered for high impact and retention, featuring AI-generated characters and animation.",
-    "stack": [
-      "Kling AI",
-      "Higgsfield",
-      "Premiere",
-      "ElevenLabs"
-    ],
+    "stack": ["Kling AI", "Higgsfield", "Premiere", "ElevenLabs"],
     "assets": [
       {
         "type": "video",
@@ -636,14 +595,9 @@
     "title_en": "Steve Jobs — AI Storytelling",
     "subtitle": "Storytelling Visual / AI Voice & Motion",
     "subtitle_en": "Visual Storytelling / AI Voice & Motion",
-    "desc": "Recreación conceptual y narrativa con síntesis de voz y video generativo por IA, enfocada en storytelling cinematográfico. Pieza conceptual sin afiliación con Apple ni con la familia Jobs.",
-    "desc_en": "Conceptual narrative recreation using AI voice synthesis and generative video, focused on cinematic storytelling. A spec piece with no affiliation with Apple or the Jobs family.",
-    "stack": [
-      "Kling AI",
-      "ElevenLabs",
-      "Suno",
-      "Premiere"
-    ],
+    "desc": "Recreación conceptual y narrativa utilizando síntesis vocal y video generativo por IA, enfocado en storytelling cinematográfico.",
+    "desc_en": "Conceptual narrative recreation using AI voice synthesis and generative video, focused on cinematic storytelling.",
+    "stack": ["Kling AI", "ElevenLabs", "Suno", "Premiere"],
     "assets": [
       {
         "type": "video",
@@ -661,12 +615,7 @@
     "subtitle_en": "Audiovisual Generation / AI Sync",
     "desc": "Formato estilo podcast complementado con escenas visuales e hiperrealismo generado mediante modelos de difusión de video.",
     "desc_en": "Podcast-style format augmented with visual scenes and hyperrealism generated through video diffusion models.",
-    "stack": [
-      "Google Flow Studio",
-      "Kling AI",
-      "ElevenLabs",
-      "Premiere"
-    ],
+    "stack": ["Google Flow Studio", "Kling AI", "ElevenLabs", "Premiere"],
     "assets": [
       {
         "type": "video",
@@ -684,12 +633,7 @@
     "subtitle_en": "3D Style Animation / AI Music Video",
     "desc": "Clip musical animado con dirección de arte inspirada en animación 3D cinematográfica, generado íntegramente con pipelines de IA.",
     "desc_en": "Animated music clip with art direction inspired by cinematic 3D animation, generated entirely with AI pipelines.",
-    "stack": [
-      "Suno",
-      "Kling AI",
-      "Higgsfield",
-      "Seedance"
-    ],
+    "stack": ["Suno", "Kling AI", "Higgsfield", "Seedance"],
     "assets": [
       {
         "type": "video",
@@ -707,12 +651,7 @@
     "subtitle_en": "Generative Music Video / 3D Look",
     "desc": "Video musical con personajes estilizados y banda sonora original generada mediante inteligencia artificial.",
     "desc_en": "Music video featuring stylized characters and an original AI-generated soundtrack.",
-    "stack": [
-      "Suno",
-      "Seedance",
-      "Kling AI",
-      "After Effects"
-    ],
+    "stack": ["Suno", "Seedance", "Kling AI", "After Effects"],
     "assets": [
       {
         "type": "video",
@@ -730,13 +669,7 @@
     "subtitle_en": "Extended Version / Full AI Animation",
     "desc": "Versión extendida de la pieza musical animada estilo Pixar, con transiciones rítmicas completas y mayor detalle visual.",
     "desc_en": "Extended version of the Pixar-style animated musical piece, featuring full rhythmic transitions and richer visual detail.",
-    "stack": [
-      "Suno",
-      "Kling AI",
-      "Seedance",
-      "ElevenLabs",
-      "Premiere"
-    ],
+    "stack": ["Suno", "Kling AI", "Seedance", "ElevenLabs", "Premiere"],
     "assets": [
       {
         "type": "video",

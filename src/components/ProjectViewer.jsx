@@ -3,10 +3,6 @@ import useSwipe from '../hooks/useSwipe';
 
 const ASSETS_PATH = import.meta.env.BASE_URL + 'assets/';
 
-// Still frame generated from each video (p12_v0.mp4 -> p12_v0_poster.webp),
-// so thumbnails don't each start downloading a full video.
-const posterOf = (src) => src.replace(/\.mp4$/, '_poster.webp');
-
 export default function ProjectViewer({
     project,
     categoryProjects,
@@ -15,7 +11,6 @@ export default function ProjectViewer({
     onProjectSelect,
     nextCategoryName,
     nextCategoryFirstProject,
-    onNextCategory,
     onPrev,
     onNext,
     currentLang,
@@ -108,29 +103,19 @@ export default function ProjectViewer({
         }
     };
 
-    const selectThumb = (item) => {
-        if (item.pIdx === projectIndex) {
-            setCurrentAssetIndex(item.aIdx);
-        } else {
-            onProjectSelect(item.pIdx, item.aIdx);
-        }
-    };
-
     const currentAsset = assets[currentAssetIndex];
-    const es = currentLang === 'es';
 
     return (
         <div className="gallery-wrapper" {...swipeHandlers}>
-            <div
-                className={`main-display-container ${currentAsset?.isVertical ? 'is-vertical' : ''}`}
-                ref={displayRef}
-            >
+            {/* Main Display Container with Navigation Buttons Inside */}
+            <div className="main-display-container" ref={displayRef} style={{ position: 'relative' }}>
+                {/* Prev Button */}
                 <button
                     className="nav-sidebar-btn prev-btn"
                     onClick={handlePrev}
-                    aria-label={es ? 'Anterior' : 'Previous'}
+                    aria-label="Previous"
                 >
-                    <span className="arrow-icon" aria-hidden="true">←</span>
+                    <span className="arrow-icon" style={{ fontSize: '1.5rem', color: '#fff' }}>&lt;</span>
                 </button>
 
                 {currentAsset && (
@@ -139,88 +124,82 @@ export default function ProjectViewer({
                             key={currentAsset.src}
                             className="main-display-media"
                             src={currentAsset.src}
-                            poster={posterOf(currentAsset.src)}
-                            preload="metadata"
                             controls
                             autoPlay
                             loop
                             muted
-                            playsInline
+                            style={{ animation: 'fadeIn 0.3s ease-out' }}
                         />
                     ) : (
                         <img
                             key={currentAsset.src}
                             className="main-display-media"
                             src={currentAsset.src}
-                            alt={`${project.title} - ${currentAssetIndex + 1}`}
+                            alt={`${project.title} - Asset ${currentAssetIndex + 1}`}
+                            style={{ animation: 'fadeIn 0.3s ease-out' }}
                         />
                     )
                 )}
 
+                {/* Next Button */}
                 <button
                     className="nav-sidebar-btn next-btn"
                     onClick={handleNext}
-                    aria-label={es ? 'Siguiente' : 'Next'}
+                    aria-label="Next"
                 >
-                    <span className="arrow-icon" aria-hidden="true">→</span>
+                    <span className="arrow-icon" style={{ fontSize: '1.5rem', color: '#fff' }}>&gt;</span>
                 </button>
-
-                {assets.length > 1 && (
-                    <span className="display-counter">
-                        {currentAssetIndex + 1}<small>/{assets.length}</small>
-                    </span>
-                )}
             </div>
 
-            {/* Every asset of the category, as a strip of small panels */}
-            <div className="thumbnails-track" ref={trackRef}>
+            {/* Thumbnails Track (Assets Navigation) */}
+            <div className="thumbnails-track" ref={trackRef} style={{ display: 'flex', alignItems: 'center', gap: '10px', overflowX: 'auto', padding: '10px 0', scrollBehavior: 'smooth' }}>
                 {allCategoryAssets.map((item) => {
                     const isActive = item.pIdx === projectIndex && item.aIdx === currentAssetIndex;
-                    const isOwn = item.pIdx === projectIndex;
                     return (
                         <div
                             key={`${item.pIdx}-${item.aIdx}`}
-                            className={`thumb-item ${isActive ? 'active' : ''} ${isOwn ? 'is-own' : ''}`}
-                            role="button"
-                            tabIndex={0}
-                            aria-current={isActive ? 'true' : undefined}
-                            onClick={() => selectThumb(item)}
-                            onKeyDown={(e) => {
-                                if (e.key === 'Enter' || e.key === ' ') {
-                                    e.preventDefault();
-                                    selectThumb(item);
+                            className={`thumb-item ${isActive ? 'active' : ''}`}
+                            onClick={() => {
+                                if (item.pIdx === projectIndex) {
+                                    setCurrentAssetIndex(item.aIdx);
+                                } else {
+                                    onProjectSelect(item.pIdx, item.aIdx);
                                 }
                             }}
+                            style={{ cursor: 'pointer', transition: 'all 0.3s' }}
                             title={item.projTitle}
                         >
-                            <img
-                                src={item.type === 'video' ? posterOf(item.src) : item.src}
-                                alt={item.projTitle}
-                                loading="lazy"
-                            />
-                            {item.type === 'video' && <span className="thumb-play" aria-hidden="true">▶</span>}
+                            {item.type === 'video' ? (
+                                <video src={`${item.src}#t=0.1`} muted />
+                            ) : (
+                                <img src={item.src} alt={item.projTitle} />
+                            )}
                         </div>
                     );
                 })}
-
+                
                 {nextCategoryFirstProject && nextCategoryFirstProject.assets && (
                     <>
-                        <div className="thumb-separator-container">
-                            <span>{es ? 'Sigue' : 'Next up'}</span>
-                            <strong>{nextCategoryName}</strong>
+                        <div className="thumb-separator-container" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', margin: '0 10px', opacity: 0.6 }}>
+                            <span style={{ fontSize: '0.6rem', fontFamily: 'var(--font-mono)', color: 'var(--accent-color)', whiteSpace: 'nowrap', marginBottom: '5px' }}>
+                                NEXT CATEGORY: <br/>{nextCategoryName}
+                            </span>
+                            <div className="thumb-separator" style={{ width: '2px', height: '30px', backgroundColor: '#444', borderRadius: '2px' }}></div>
                         </div>
-                        {nextCategoryFirstProject.assets.slice(0, 3).map((asset, idx) => (
+                        
+                        {nextCategoryFirstProject.assets.map((asset, idx) => (
                             <div
                                 key={`next-${idx}`}
                                 className="thumb-item next-project-thumb"
-                                onClick={() => onNextCategory?.()}
-                                title={nextCategoryName}
+                                style={{ opacity: 0.4, cursor: 'pointer', border: '1px dashed #444' }}
+                                onClick={() => onNext()}
+                                title={`Go to ${nextCategoryName}`}
                             >
-                                <img
-                                    src={asset.type === 'video' ? posterOf(`${ASSETS_PATH}${asset.src}`) : `${ASSETS_PATH}${asset.src}`}
-                                    alt=""
-                                    loading="lazy"
-                                />
+                                {asset.type === 'video' ? (
+                                    <video src={`${ASSETS_PATH}${asset.src}#t=0.1`} muted />
+                                ) : (
+                                    <img src={`${ASSETS_PATH}${asset.src}`} alt={`Next Category`} />
+                                )}
                             </div>
                         ))}
                     </>

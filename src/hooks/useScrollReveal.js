@@ -21,7 +21,6 @@ export default function useScrollReveal() {
             '.reveal-text',
             '.reveal-item',
             '.project-item',
-            '.comic-panel',
             '.section-title',
             '.cv-entry',
             '.cv-label',

@@ -1,194 +1,234 @@
+import { useState, useEffect } from 'react';
 import { useParams, useSearchParams, Link, useNavigate } from 'react-router-dom';
 import ProjectViewer from './ProjectViewer';
 import projectsData from '../data/projects.json';
 import { CATEGORIES_ORDER, CATEGORIES_CONFIG } from '../utils/categories';
-import './ProjectPage.css';
-
-const projectsOf = (key) => projectsData.filter(p => p.category.toLowerCase() === key);
-
-const catTitle = (key, lang) => {
-    const c = CATEGORIES_CONFIG[key];
-    if (!c) return key;
-    return lang === 'es' ? c.title : (c.title_en || c.title);
-};
-
-// Categories that actually have projects, in display order.
-const FILLED = CATEGORIES_ORDER.filter(k => projectsOf(k).length > 0);
-
-// Walk the categories in a loop (step +1 / -1) to find the neighbour that has projects.
-const neighbourCategory = (key, step) => {
-    if (FILLED.length === 0) return null;
-    const i = FILLED.indexOf(key);
-    if (i === -1) return FILLED[step > 0 ? 0 : FILLED.length - 1];
-    return FILLED[(i + step + FILLED.length) % FILLED.length];
-};
 
 export default function CategoryView({ currentLang }) {
     const { category } = useParams();
     const [searchParams, setSearchParams] = useSearchParams();
     const navigate = useNavigate();
-    const es = currentLang === 'es';
+    const projectIndex = parseInt(searchParams.get('p') || '0');
+    const assetIndex = parseInt(searchParams.get('a') || '0');
 
-    const key = category.toLowerCase();
-    const config = CATEGORIES_CONFIG[key];
-    const categoryProjects = projectsOf(key);
-    const rawIndex = parseInt(searchParams.get('p') || '0', 10);
-    const projectIndex = Number.isFinite(rawIndex) && rawIndex >= 0 && rawIndex < categoryProjects.length ? rawIndex : 0;
-    const assetIndex = parseInt(searchParams.get('a') || '0', 10) || 0;
+    // Normalize category for comparison
+    const currentCategoryKey = category.toLowerCase();
+    const currentCategoryIndex = CATEGORIES_ORDER.indexOf(currentCategoryKey);
+    const categoryConfig = CATEGORIES_CONFIG[currentCategoryKey] || {};
+
+    const categoryProjects = projectsData.filter(
+        p => p.category.toLowerCase() === currentCategoryKey
+    );
+
     const currentProject = categoryProjects[projectIndex];
 
-    const nextKey = neighbourCategory(key, 1);
-    const prevKey = neighbourCategory(key, -1);
-    const nextCategoryFirstProject = nextKey ? projectsOf(nextKey)[0] : null;
+    let nextCategoryName = null;
+    let nextCategoryFirstProject = null;
 
-    // Neighbouring projects, crossing into the next / previous category at the ends.
-    const prevProject = projectIndex > 0
-        ? { cat: key, idx: projectIndex - 1, proj: categoryProjects[projectIndex - 1] }
-        : prevKey && { cat: prevKey, idx: projectsOf(prevKey).length - 1, proj: projectsOf(prevKey).at(-1) };
-    const nextProject = projectIndex < categoryProjects.length - 1
-        ? { cat: key, idx: projectIndex + 1, proj: categoryProjects[projectIndex + 1] }
-        : nextKey && { cat: nextKey, idx: 0, proj: nextCategoryFirstProject };
-
-    const goTo = (target, dir) => {
-        if (!target) return;
-        if (target.cat === key) {
-            setSearchParams(dir === 'prev' ? { p: target.idx, dir: 'prev' } : { p: target.idx, a: 0 });
-        } else {
-            navigate(`/category/${target.cat}?p=${target.idx}${dir === 'prev' ? '&dir=prev' : ''}`);
+    let searchIdx = currentCategoryIndex + 1;
+    let foundNextCat = false;
+    while (searchIdx < CATEGORIES_ORDER.length) {
+        const key = CATEGORIES_ORDER[searchIdx];
+        const projs = projectsData.filter(p => p.category.toLowerCase() === key);
+        if (projs.length > 0) {
+            nextCategoryName = currentLang === 'es' ? CATEGORIES_CONFIG[key].title : (CATEGORIES_CONFIG[key].title_en || CATEGORIES_CONFIG[key].title);
+            nextCategoryFirstProject = projs[0];
+            foundNextCat = true;
+            break;
         }
-    };
+        searchIdx++;
+    }
+    if (!foundNextCat) {
+        let firstIdx = 0;
+        while (firstIdx < CATEGORIES_ORDER.length) {
+            const key = CATEGORIES_ORDER[firstIdx];
+            const projs = projectsData.filter(p => p.category.toLowerCase() === key);
+            if (projs.length > 0) {
+                nextCategoryName = currentLang === 'es' ? CATEGORIES_CONFIG[key].title : (CATEGORIES_CONFIG[key].title_en || CATEGORIES_CONFIG[key].title);
+                nextCategoryFirstProject = projs[0];
+                break;
+            }
+            firstIdx++;
+        }
+    }
 
     const handleProjectChange = (newIndex, newAssetIndex = 0) => {
         setSearchParams({ p: newIndex, a: newAssetIndex });
     };
 
-    const t = (p, field) => (es ? p[field] : (p[`${field}_en`] || p[field]));
+    const handlePrev = () => {
+        if (projectIndex > 0) {
+            setSearchParams({ p: projectIndex - 1, dir: 'prev' });
+        } else {
+            let prevCatIdx = currentCategoryIndex - 1;
+            let found = false;
+            while (prevCatIdx >= 0) {
+                const prevKey = CATEGORIES_ORDER[prevCatIdx];
+                const prevProjects = projectsData.filter(p => p.category.toLowerCase() === prevKey);
+                if (prevProjects.length > 0) {
+                    navigate(`/category/${prevKey}?p=${prevProjects.length - 1}&dir=prev`);
+                    found = true;
+                    break;
+                }
+                prevCatIdx--;
+            }
+            if (!found) {
+                let lastCatIdx = CATEGORIES_ORDER.length - 1;
+                while (lastCatIdx >= 0) {
+                    const lastKey = CATEGORIES_ORDER[lastCatIdx];
+                    const lastProjects = projectsData.filter(p => p.category.toLowerCase() === lastKey);
+                    if (lastProjects.length > 0) {
+                        navigate(`/category/${lastKey}?p=${lastProjects.length - 1}&dir=prev`);
+                        break;
+                    }
+                    lastCatIdx--;
+                }
+            }
+        }
+    };
 
-    const chapters = (
-        <nav className="pp-chapters" aria-label={es ? 'Áreas de trabajo' : 'Work areas'}>
-            {CATEGORIES_ORDER.map((cat, i) => {
-                const count = projectsOf(cat).length;
-                return (
-                    <Link
-                        key={cat}
-                        to={`/category/${cat}?p=0`}
-                        className={`pp-chapter ${cat === key ? 'is-active' : ''}`}
-                        aria-current={cat === key ? 'page' : undefined}
-                    >
-                        <span className="pp-chapter-num">{String(i + 1).padStart(2, '0')}</span>
-                        <span className="pp-chapter-name">{catTitle(cat, currentLang)}</span>
-                        <span className="pp-chapter-count">{count}</span>
-                    </Link>
-                );
-            })}
-        </nav>
-    );
+    const handleNext = () => {
+        if (projectIndex < categoryProjects.length - 1) {
+            handleProjectChange(projectIndex + 1);
+        } else {
+            let nextCatIdx = currentCategoryIndex + 1;
+            let found = false;
+            while (nextCatIdx < CATEGORIES_ORDER.length) {
+                const nextKey = CATEGORIES_ORDER[nextCatIdx];
+                const nextProjects = projectsData.filter(p => p.category.toLowerCase() === nextKey);
+                if (nextProjects.length > 0) {
+                    navigate(`/category/${nextKey}?p=0`);
+                    found = true;
+                    break;
+                }
+                nextCatIdx++;
+            }
+            if (!found) {
+                let firstCatIdx = 0;
+                while (firstCatIdx < CATEGORIES_ORDER.length) {
+                    const firstKey = CATEGORIES_ORDER[firstCatIdx];
+                    const firstProjects = projectsData.filter(p => p.category.toLowerCase() === firstKey);
+                    if (firstProjects.length > 0) {
+                        navigate(`/category/${firstKey}?p=0`);
+                        break;
+                    }
+                    firstCatIdx++;
+                }
+            }
+        }
+    };
 
-    // Unknown category: say so instead of pretending it is "coming soon".
-    if (!config) {
-        return (
-            <div className="pp" key={category}>
-                {chapters}
-                <section className="pp-empty">
-                    <span className="pp-kicker">404</span>
-                    <h1 className="pp-title">{es ? 'Esta sección no existe' : 'This section does not exist'}</h1>
-                    <p>{es ? 'Puede que el enlace esté mal escrito. Elegí un área arriba o volvé al inicio.' : 'The link may be mistyped. Pick an area above or go back home.'}</p>
-                    <Link to="/" className="pp-button">{es ? '← Volver al inicio' : '← Back home'}</Link>
-                </section>
-            </div>
-        );
-    }
+    const categoryTitle = currentLang === 'es'
+        ? (categoryConfig.title || currentCategoryKey)
+        : (categoryConfig.title_en || categoryConfig.title || currentCategoryKey);
 
-    if (!currentProject) {
-        return (
-            <div className="pp" key={category}>
-                {chapters}
-                <section className="pp-empty">
-                    <span className="pp-kicker">{catTitle(key, currentLang)}</span>
-                    <h1 className="pp-title">{es ? 'Próximamente' : 'Coming soon'}</h1>
-                    <p>{es ? 'Estoy preparando los proyectos de esta sección.' : 'Projects for this section are on the way.'}</p>
-                    {nextKey && (
-                        <Link to={`/category/${nextKey}?p=0`} className="pp-button">
-                            {es ? 'Ver' : 'See'} {catTitle(nextKey, currentLang)} →
-                        </Link>
-                    )}
-                </section>
-            </div>
-        );
-    }
-
-    const subtitle = t(currentProject, 'subtitle');
-    const desc = es
-        ? (currentProject.desc || config.desc)
-        : (currentProject.desc_en || currentProject.desc || config.desc_en || config.desc);
-
-    const pagerCard = (target, dir) => target && target.proj && (
-        <button type="button" className={`pp-pager-card pp-pager-${dir}`} onClick={() => goTo(target)}>
-            <span className="pp-pager-label">
-                {dir === 'prev' ? (es ? '← Anterior' : '← Previous') : (es ? 'Siguiente →' : 'Next →')}
-                {target.cat !== key && <em> · {catTitle(target.cat, currentLang)}</em>}
-            </span>
-            <span className="pp-pager-title">{t(target.proj, 'title')}</span>
-        </button>
+    const categoryNav = (
+        <div className="category-top-nav" style={{ padding: '20px 25px', borderBottom: '1px solid #333', margin: 0, gap: '8px' }}>
+            {CATEGORIES_ORDER.map(cat => (
+                <Link
+                    key={cat}
+                    to={`/category/${cat}?p=0`}
+                    className={`cat-nav-link ${cat === currentCategoryKey ? 'active' : ''}`}
+                >
+                    {currentLang === 'es'
+                        ? CATEGORIES_CONFIG[cat].title
+                        : (CATEGORIES_CONFIG[cat].title_en || CATEGORIES_CONFIG[cat].title)}
+                </Link>
+            ))}
+        </div>
     );
 
     return (
-        <div className="pp" key={category}>
-            {chapters}
+        <div className="category-page" key={category} style={{ animation: 'fadeIn 0.4s ease-out' }}>
+            <div className="detail-container-grid">
 
-            <div className="pp-layout">
-                <header className="pp-head" key={`${key}-${projectIndex}`}>
-                    <span className="pp-kicker">
-                        {catTitle(key, currentLang)} · {es ? 'Proyecto' : 'Project'} {projectIndex + 1}/{categoryProjects.length}
-                    </span>
-                    <h1 className="pp-title">{t(currentProject, 'title')}</h1>
-                    {subtitle && <p className="pp-subtitle">{subtitle}</p>}
-                </header>
-
-                <div className="pp-stage">
-                    <ProjectViewer
-                        project={currentProject}
-                        categoryProjects={categoryProjects}
-                        projectIndex={projectIndex}
-                        assetIndex={assetIndex}
-                        onProjectSelect={handleProjectChange}
-                        nextCategoryName={nextKey && nextKey !== key ? catTitle(nextKey, currentLang) : null}
-                        nextCategoryFirstProject={nextKey && nextKey !== key ? nextCategoryFirstProject : null}
-                        onNextCategory={() => nextKey && navigate(`/category/${nextKey}?p=0`)}
-                        onPrev={() => goTo(prevProject, 'prev')}
-                        onNext={() => goTo(nextProject, 'next')}
-                        currentLang={currentLang}
-                        dir={searchParams.get('dir')}
-                    />
-                </div>
-
-                <aside className="pp-notes">
-                    {config.intro && (
-                        <p className="pp-intro">{es ? config.intro : (config.intro_en || config.intro)}</p>
-                    )}
-                    <p className="pp-caption">{desc}</p>
-
-                    {currentProject.stack?.length > 0 && (
-                        <div className="pp-stack">
-                            <span className="pp-stack-label">{es ? 'Herramientas' : 'Tools'}</span>
-                            <ul>
-                                {currentProject.stack.map((tech) => <li key={tech}>{tech}</li>)}
-                            </ul>
+                {!currentProject ? (
+                    <>
+                        <div className="left-column-wrapper">
+                            <aside className="detail-sidebar">
+                                {categoryNav}
+                                <div className="detail-header-block">
+                                    <h1 id="dyn-title">{categoryTitle}</h1>
+                                    <span className="detail-meta-label" style={{ marginTop: '10px', color: 'var(--accent-color)' }} id="dyn-subtitle">
+                                        // {currentLang === 'es' ? 'PRÓXIMAMENTE' : 'COMING SOON'}
+                                    </span>
+                                </div>
+                                <div className="detail-body-block">
+                                    <p className="detail-desc-text" id="dyn-desc">
+                                        {currentLang === 'es'
+                                            ? 'Sección en actualización. Próximamente se incorporarán 3 nuevos videos cortos producidos recientemente.'
+                                            : 'Section under update. 3 new video projects produced recently will be added soon.'}
+                                    </p>
+                                </div>
+                            </aside>
                         </div>
-                    )}
+                        <div className="detail-media-grid empty-category-state" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '380px', border: '1px dashed rgba(255,255,255,0.15)', borderRadius: '12px', padding: '40px', textAlign: 'center', background: 'rgba(0,0,0,0.2)' }}>
+                            <span style={{ fontSize: '2.5rem', marginBottom: '16px', opacity: 0.7 }}>🎬</span>
+                            <h3 style={{ fontFamily: 'Orbitron, sans-serif', color: 'var(--accent-color)', marginBottom: '12px', letterSpacing: '1px' }}>
+                                {currentLang === 'es' ? 'SECCIÓN EN ACTUALIZACIÓN' : 'SECTION UNDER UPDATE'}
+                            </h3>
+                            <p style={{ color: 'rgba(255,255,255,0.6)', maxWidth: '400px', fontSize: '0.95rem' }}>
+                                {currentLang === 'es'
+                                    ? 'Próximamente se incorporarán 3 nuevos videos de edición y trabajo audiovisual.'
+                                    : '3 new video editing & filmmaking projects coming soon.'}
+                            </p>
+                        </div>
+                    </>
+                ) : (
+                    <>
+                        {/* Left Column Wrapper */}
+                        <div className="left-column-wrapper">
+                            {/* Sidebar */}
+                            <aside className="detail-sidebar">
+                                {categoryNav}
+                                <div className="detail-header-block">
+                                    <h1 id="dyn-title">
+                                        {currentLang === 'es' ? currentProject.title : (currentProject.title_en || currentProject.title)}
+                                    </h1>
+                                    <span className="detail-meta-label" style={{ marginTop: '10px', color: 'var(--accent-color)' }} id="dyn-subtitle">
+                                        // {currentLang === 'es' ? currentProject.subtitle : (currentProject.subtitle_en || currentProject.subtitle)}
+                                    </span>
+                                </div>
+                                <div className="detail-body-block">
+                                    <p className="detail-desc-text" id="dyn-desc">
+                                        {currentLang === 'es' ? categoryConfig.desc : (categoryConfig.desc_en || categoryConfig.desc)}
+                                    </p>
+                                    <div className="tech-tags-container" style={{ marginBottom: '20px' }}>
+                                        {currentProject.stack?.map((tech, index) => (
+                                            <span key={index} className="tech-tag">{tech}</span>
+                                        ))}
+                                    </div>
+                                    {currentProject.external_link && (
+                                        <a href={currentProject.external_link} target="_blank" rel="noopener noreferrer" className="external-link">
+                                            {currentLang === 'es' ? 'Ver proyecto →' : 'View project →'}
+                                        </a>
+                                    )}
+                                </div>
+                            </aside>
 
-                    {currentProject.external_link && (
-                        <a href={currentProject.external_link} target="_blank" rel="noopener noreferrer" className="pp-button">
-                            {es ? 'Ver proyecto en vivo ↗' : 'View live project ↗'}
-                        </a>
-                    )}
-                </aside>
+                        </div>
+
+                        {/* Media Grid */}
+                        <div className="detail-media-grid">
+                            {/* Project Viewer */}
+                            <ProjectViewer
+                                project={currentProject}
+                                categoryProjects={categoryProjects}
+                                projectIndex={projectIndex}
+                                assetIndex={assetIndex}
+                                onProjectSelect={handleProjectChange}
+                                nextCategoryName={nextCategoryName}
+                                nextCategoryFirstProject={nextCategoryFirstProject}
+                                onPrev={handlePrev}
+                                onNext={handleNext}
+                                currentLang={currentLang}
+                                dir={searchParams.get('dir')}
+                            />
+                        </div>
+                    </>
+                )}
             </div>
-
-            <nav className="pp-pager" aria-label={es ? 'Otros proyectos' : 'Other projects'}>
-                {pagerCard(prevProject, 'prev')}
-                {pagerCard(nextProject, 'next')}
-            </nav>
         </div>
     );
 }
+

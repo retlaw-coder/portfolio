@@ -16,7 +16,7 @@ export default function Header({ currentLang, onLangChange, onContactClick }) {
     return (
         <nav className="sticky-nav">
             <div className="nav-logo">
-                <a href={import.meta.env.BASE_URL} onClick={handleLogoClick}>WALTER CUSTODIO</a>
+                <a href="/" onClick={handleLogoClick}>WALTER CUSTODIO</a>
             </div>
 
             <div className="nav-right">

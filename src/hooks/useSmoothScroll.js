@@ -5,7 +5,6 @@ export default function useSmoothScroll() {
     useEffect(() => {
         // Only init inside browser environment
         if (typeof window === 'undefined') return;
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
         const lenis = new Lenis({
             duration: 0.8,

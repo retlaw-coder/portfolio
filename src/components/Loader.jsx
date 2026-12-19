@@ -11,12 +11,14 @@ const LOG_THRESHOLDS = [
 
 export default function Loader({ onComplete }) {
     const [progress, setProgress] = useState(0);
+    const [logs, setLogs] = useState([]);
+    const [logIndex, setLogIndex] = useState(0);
     const [isHidden, setIsHidden] = useState(false);
 
     useEffect(() => {
         const interval = setInterval(() => {
             setProgress(prev => {
-                const nextMilestone = LOG_THRESHOLDS.find(t => t.progress > prev)?.progress || 100;
+                const nextMilestone = LOG_THRESHOLDS[logIndex]?.progress || 100;
                 const distanceToMilestone = nextMilestone - prev;
 
                 let increment;
@@ -29,6 +31,13 @@ export default function Loader({ onComplete }) {
                 }
 
                 const newProgress = Math.min(prev + increment, 100);
+
+                // Show log message when threshold is reached
+                if (logIndex < LOG_THRESHOLDS.length &&
+                    newProgress >= LOG_THRESHOLDS[logIndex].progress) {
+                    setLogs(prevLogs => [...prevLogs, LOG_THRESHOLDS[logIndex].message]);
+                    setLogIndex(prev => prev + 1);
+                }
 
                 if (newProgress >= 100) {
                     clearInterval(interval);
@@ -43,9 +52,7 @@ export default function Loader({ onComplete }) {
         }, 25);
 
         return () => clearInterval(interval);
-    }, [onComplete]);
-
-    const logs = LOG_THRESHOLDS.filter(t => progress >= t.progress).map(t => t.message);
+    }, [logIndex, onComplete]);
 
     return (
         <div className={`loader-container ${isHidden ? 'loader-hidden' : ''}`} id="loader">
