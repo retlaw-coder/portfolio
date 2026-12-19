@@ -1190,6 +1190,44 @@ body.category-page .sticky-nav {
   font-family: var(--font-mono);
 }
 
+.cv-intro {
+  max-width: 70ch;
+  margin: -20px 0 50px;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #ccc;
+}
+
+.contact-links {
+  list-style: none;
+  margin: 0 0 25px;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.contact-links li {
+  padding: 8px 0;
+  border-bottom: 1px dashed #333;
+}
+
+.contact-links a {
+  color: var(--text-primary, #fff);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.contact-links a:hover,
+.contact-links a:focus-visible {
+  color: var(--accent-color);
+}
+
+.detail-intro-text {
+  font-size: 0.9rem;
+  color: #999;
+  border-left-color: #444;
+}
+
 .cv-label {
   font-family: var(--font-mono);
   font-size: 0.75rem;

@@ -8,8 +8,7 @@ export default function CategoryView({ currentLang }) {
     const { category } = useParams();
     const [searchParams, setSearchParams] = useSearchParams();
     const navigate = useNavigate();
-    const projectIndex = parseInt(searchParams.get('p') || '0');
-    const assetIndex = parseInt(searchParams.get('a') || '0');
+    const assetIndex = parseInt(searchParams.get('a') || '0', 10) || 0;
 
     // Normalize category for comparison
     const currentCategoryKey = category.toLowerCase();
@@ -19,6 +18,10 @@ export default function CategoryView({ currentLang }) {
     const categoryProjects = projectsData.filter(
         p => p.category.toLowerCase() === currentCategoryKey
     );
+
+    // Un índice fuera de rango (link viejo o mal escrito) muestra el primer proyecto
+    const rawIndex = parseInt(searchParams.get('p') || '0', 10);
+    const projectIndex = Number.isFinite(rawIndex) && rawIndex >= 0 && rawIndex < categoryProjects.length ? rawIndex : 0;
 
     const currentProject = categoryProjects[projectIndex];
 
@@ -149,29 +152,15 @@ export default function CategoryView({ currentLang }) {
                                 {categoryNav}
                                 <div className="detail-header-block">
                                     <h1 id="dyn-title">{categoryTitle}</h1>
-                                    <span className="detail-meta-label" style={{ marginTop: '10px', color: 'var(--accent-color)' }} id="dyn-subtitle">
-                                        // {currentLang === 'es' ? 'PRÓXIMAMENTE' : 'COMING SOON'}
-                                    </span>
                                 </div>
                                 <div className="detail-body-block">
                                     <p className="detail-desc-text" id="dyn-desc">
                                         {currentLang === 'es'
-                                            ? 'Sección en actualización. Próximamente se incorporarán 3 nuevos videos cortos producidos recientemente.'
-                                            : 'Section under update. 3 new video projects produced recently will be added soon.'}
+                                            ? 'No encontré esta sección. Elegí un área de la lista de arriba.'
+                                            : 'This section was not found. Pick an area from the list above.'}
                                     </p>
                                 </div>
                             </aside>
-                        </div>
-                        <div className="detail-media-grid empty-category-state" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '380px', border: '1px dashed rgba(255,255,255,0.15)', borderRadius: '12px', padding: '40px', textAlign: 'center', background: 'rgba(0,0,0,0.2)' }}>
-                            <span style={{ fontSize: '2.5rem', marginBottom: '16px', opacity: 0.7 }}>🎬</span>
-                            <h3 style={{ fontFamily: 'Orbitron, sans-serif', color: 'var(--accent-color)', marginBottom: '12px', letterSpacing: '1px' }}>
-                                {currentLang === 'es' ? 'SECCIÓN EN ACTUALIZACIÓN' : 'SECTION UNDER UPDATE'}
-                            </h3>
-                            <p style={{ color: 'rgba(255,255,255,0.6)', maxWidth: '400px', fontSize: '0.95rem' }}>
-                                {currentLang === 'es'
-                                    ? 'Próximamente se incorporarán 3 nuevos videos de edición y trabajo audiovisual.'
-                                    : '3 new video editing & filmmaking projects coming soon.'}
-                            </p>
                         </div>
                     </>
                 ) : (
@@ -190,8 +179,15 @@ export default function CategoryView({ currentLang }) {
                                     </span>
                                 </div>
                                 <div className="detail-body-block">
+                                    {categoryConfig.intro && (
+                                        <p className="detail-desc-text detail-intro-text">
+                                            {currentLang === 'es' ? categoryConfig.intro : (categoryConfig.intro_en || categoryConfig.intro)}
+                                        </p>
+                                    )}
                                     <p className="detail-desc-text" id="dyn-desc">
-                                        {currentLang === 'es' ? categoryConfig.desc : (categoryConfig.desc_en || categoryConfig.desc)}
+                                        {currentLang === 'es'
+                                            ? (currentProject.desc || categoryConfig.desc)
+                                            : (currentProject.desc_en || currentProject.desc || categoryConfig.desc_en || categoryConfig.desc)}
                                     </p>
                                     <div className="tech-tags-container" style={{ marginBottom: '20px' }}>
                                         {currentProject.stack?.map((tech, index) => (

@@ -29,7 +29,9 @@ export const CATEGORIES_CONFIG = {
         title_en: "Video Editing", 
         img: `${BASE}assets/p9_0_thumb.webp`,
         desc: "Post-producción audiovisual integral, destacando corrección de color profesional, motion graphics y diseño sonoro para piezas publicitarias y comerciales.",
-        desc_en: "Comprehensive audiovisual post-production, highlighting professional color grading, motion graphics, and sound design for advertising and commercial pieces."
+        desc_en: "Comprehensive audiovisual post-production, highlighting professional color grading, motion graphics, and sound design for advertising and commercial pieces.",
+        intro: "Más de 200 videos editados: más de 100 para clientes freelance, desde emprendimientos locales hasta marcas internacionales como God Is Above, y más de 100 para Yacoub Developers. Entrego en 24 a 48 horas.",
+        intro_en: "200+ videos edited: 100+ for freelance clients, from local businesses to international brands such as God Is Above, and 100+ for Yacoub Developers. Delivered in 24 to 48 hours."
     },
     "drawing": { 
         title: "Dibujo", 
@@ -43,6 +45,8 @@ export const CATEGORIES_CONFIG = {
         title_en: "AI Videos", 
         img: `${BASE}assets/p23_thumb.jpg`,
         desc: "Generación y experimentación audiovisual impulsada por inteligencia artificial, integrando flujos de trabajo con modelos avanzados de video generativo, animación y diseño sonoro.",
-        desc_en: "Audiovisual generation and experimentation driven by artificial intelligence, integrating workflows with advanced generative video models, animation, and sound design."
+        desc_en: "Audiovisual generation and experimentation driven by artificial intelligence, integrating workflows with advanced generative video models, animation, and sound design.",
+        intro: "Una selección de los mejores anuncios B2C que produje con IA. Entrego 10 anuncios por semana, cada uno con 4 hooks distintos para testear, y la IA bajó el tiempo de producción de un día a unas 2 horas por anuncio.",
+        intro_en: "A selection of my best B2C ads made with AI. I deliver 10 ads a week, each with 4 different hooks for testing, and AI cut production time from a full day to about 2 hours per ad."
     }
 };
