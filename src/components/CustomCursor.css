@@ -40,3 +40,9 @@
         display: none !important;
     }
 }
+
+/* Oculto hasta que el mouse se mueve por primera vez y cuando sale de la ventana */
+body:not(.cursor-ready) .custom-cursor,
+body:not(.cursor-ready) .cursor-ghost {
+    opacity: 0 !important;
+}

@@ -25,10 +25,22 @@ export default function CustomCursor() {
             ghostScales.push(1 - (i / trailLength) * 0.5);
         }
 
+        let hasPosition = false;
+
         const handleMouseMove = (e) => {
             mouse.x = e.clientX;
             mouse.y = e.clientY;
+            if (!hasPosition) {
+                // Primer movimiento: todo arranca donde está el mouse, no en la esquina
+                hasPosition = true;
+                cursorState.x = mouse.x;
+                cursorState.y = mouse.y;
+                ghosts.forEach(g => { g.x = mouse.x; g.y = mouse.y; });
+            }
+            document.body.classList.add('cursor-ready');
         };
+
+        const handleMouseLeave = () => document.body.classList.remove('cursor-ready');
 
         const handleMouseOver = (e) => {
             const target = e.target;
@@ -54,6 +66,7 @@ export default function CustomCursor() {
 
         window.addEventListener('mousemove', handleMouseMove, { passive: true });
         window.addEventListener('mouseover', handleMouseOver, { passive: true });
+        document.documentElement.addEventListener('mouseleave', handleMouseLeave);
 
         const animate = () => {
             // Head interpolation
@@ -93,6 +106,8 @@ export default function CustomCursor() {
         return () => {
             window.removeEventListener('mousemove', handleMouseMove);
             window.removeEventListener('mouseover', handleMouseOver);
+            document.documentElement.removeEventListener('mouseleave', handleMouseLeave);
+            document.body.classList.remove('cursor-ready');
             if (requestRef.current) cancelAnimationFrame(requestRef.current);
         };
     }, []);
