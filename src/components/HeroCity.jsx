@@ -1,23 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { CATEGORIES_CONFIG } from '../utils/categories';
 import './HeroCity.css';
+import { FRAMES, IS_BLANCA, IS_PINTADA, preloadCity, subscribeCity, cityProgress } from '../utils/cityFrames';
 
-// Recorrido prerenderizado en Blender: una imagen cada 8 cuadros del 0 al 1200.
-// El scroll elige el cuadro. Sin fundido entre cuadros: avanza a saltos, como animación de historieta.
-// Versión actual: ciudad blanca con un edificio destacado por categoría (Eevee, AVIF).
-// Otras versiones: ?ciudad=sv (Spider-Verse) y ?ciudad=v1 (la primera, Cycles).
-const FRAME_STEP = 8;
-const FRAME_LAST = 1200;
-const FRAMES = Array.from({ length: FRAME_LAST / FRAME_STEP + 1 }, (_, i) => i * FRAME_STEP);
-const SETS = {
-    blanca: { dir: 'recorrido-blanca', ext: 'avif' },
-    sv: { dir: 'recorrido-sv', ext: 'avif' },
-    v1: { dir: 'recorrido', ext: 'webp' },
-};
-const SET_KEY = (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('ciudad')) || 'blanca';
-const FRAME_SET = SETS[SET_KEY] || SETS.blanca;
-const IS_BLANCA = FRAME_SET === SETS.blanca;
+// la ciudad en 3D que se superpone al último cuadro (three.js se carga aparte)
+const CityModel = lazy(() => import('./CityModel'));
+
+// Recorrido prerenderizado en Blender (ver utils/cityFrames.js): el scroll elige el cuadro.
+// Sin fundido entre cuadros: avanza a saltos, como animación de historieta.
 
 // Un edificio por categoría, en el orden del recorrido (cuadros según ciudad_blanca/build_cb.py)
 const STOPS = [
@@ -28,19 +19,18 @@ const STOPS = [
     { key: 'design', building: 'Colegio San José', from: 840, to: 1039 },
     { key: '3d', building: 'Palacio Municipal', from: 1040, to: 1200 },
 ];
-const frameUrl = (f) => `${import.meta.env.BASE_URL}assets/${FRAME_SET.dir}/f_${String(f).padStart(4, '0')}.${FRAME_SET.ext}`;
 
-// orden de carga: primero el cuadro de portada, después cada vez más denso (16, 8, 4, 2, 1)
-function loadOrder(n) {
-    const seen = new Set([0]);
-    const order = [0];
-    for (const stride of [16, 8, 4, 2, 1]) {
-        for (let i = 0; i < n; i += stride) {
-            if (!seen.has(i)) { seen.add(i); order.push(i); }
-        }
-    }
-    return order;
-}
+// ciudad pintada: una categoría por tramo del recorrido (sin edificio asignado).
+// El último tramo termina antes del cuadro final, donde aparece el texto del modelo 3D.
+const STOPS_PINTADA = [
+    { key: 'editing', from: 90, to: 250 },
+    { key: 'ai-videos', from: 270, to: 450 },
+    { key: 'apps', from: 470, to: 640 },
+    { key: 'drawing', from: 660, to: 840 },
+    { key: 'design', from: 860, to: 1020 },
+    { key: '3d', from: 1040, to: 1170 },
+];
+const STOP_LIST = IS_BLANCA ? STOPS : IS_PINTADA ? STOPS_PINTADA : [];
 
 export default function HeroCity({ currentLang }) {
     const trackRef = useRef(null);
@@ -52,6 +42,8 @@ export default function HeroCity({ currentLang }) {
     const [shownFrame, setShownFrame] = useState(0); // cuadro que se ve: el rótulo lo sigue
     const [showRetlaw, setShowRetlaw] = useState(false);
     const [hover, setHover] = useState(null); // { name, cat, x, y } del edificio bajo el mouse
+    const [atEnd, setAtEnd] = useState(false); // se ve el último cuadro: entra el modelo 3D
+    const shownRef = useRef(null);
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -60,45 +52,22 @@ export default function HeroCity({ currentLang }) {
         let dirty = true;
         const canvas = canvasRef.current;
         const ctx = canvas.getContext('2d', { alpha: false });
-        const images = new Array(FRAMES.length).fill(null);
-        let count = 0;
-
-        // carga progresiva, de a 4 en paralelo
-        const order = loadOrder(FRAMES.length);
-        let next = 0;
-        const loadNext = () => {
-            if (!alive || next >= order.length) return;
-            const i = order[next++];
-            const img = new Image();
-            img.decoding = 'async';
-            img.src = frameUrl(FRAMES[i]);
-            img.decode().then(() => {
-                if (!alive) return;
-                images[i] = img;
-                count++;
-                setLoaded(count / FRAMES.length);
-                if (i === 0) setReady(true);
-                dirty = true;
-            }).catch(() => {}).finally(loadNext);
+        // los cuadros ya los precarga la pantalla de carga; si se llega sin ella, se cargan acá
+        const city = preloadCity();
+        const images = city.images;
+        let bmap = city.bmap;
+        const sync = () => {
+            if (!alive) return;
+            bmap = city.bmap;
+            setLoaded(cityProgress());
+            if (images[0]) setReady(true);
+            dirty = true;
         };
-        for (let k = 0; k < 4; k++) loadNext();
-
-        // mapa de edificios por cuadro (grilla de rayos desde la cámara, ver ciudad_blanca/hovermap.py)
-        let bmap = null;
-        if (IS_BLANCA) {
-            fetch(`${import.meta.env.BASE_URL}assets/recorrido-blanca/edificios.json`)
-                .then((r) => r.json())
-                .then((m) => {
-                    m.cells = m.frames.map((rle) => {
-                        const a = new Uint8Array(m.w * m.h);
-                        for (let i = 0, k = 0; i < rle.length; i += 2) { a.fill(rle[i], k, k + rle[i + 1]); k += rle[i + 1]; }
-                        return a;
-                    });
-                    bmap = m;
-                })
-                .catch(() => {});
-        }
+        sync();
+        const unsubscribe = subscribeCity(sync);
         const shown = { i: 0, x: 0, y: 0, w: 1, h: 1, dpr: 1 };
+        shownRef.current = shown;
+        let lastEnd = false;
         const pointer = { x: -1, y: -1, inside: false };
         let lastHover = '';
 
@@ -139,7 +108,8 @@ export default function HeroCity({ currentLang }) {
 
             const r = el.getBoundingClientRect();
             const span = r.height - window.innerHeight;
-            const target = Math.min(1, Math.max(0, -r.top / span));
+            // el último 8% del tramo deja quieto el cuadro final: ahí se usa el modelo 3D
+            const target = Math.min(1, Math.max(0, -r.top / (span * 0.92)));
             const o = Math.min(1, Math.max(0, (-r.top - span) / (window.innerHeight * 0.6)));
             if (o !== out) { out = o; setStageOut(o); }
             setProgress((v) => (Math.abs(v - target) > 0.002 ? target : v));
@@ -166,6 +136,8 @@ export default function HeroCity({ currentLang }) {
             if (a < 0) return;
             draw(images[a], 1, zoom, ox, oy);
             shown.i = a;
+            const end = a === FRAMES.length - 1;
+            if (end !== lastEnd) { lastEnd = end; setAtEnd(end); }
             setShownFrame(FRAMES[f]);
             pick();
         };
@@ -199,6 +171,7 @@ export default function HeroCity({ currentLang }) {
 
         return () => {
             alive = false;
+            unsubscribe();
             cancelAnimationFrame(raf);
             window.removeEventListener('resize', resize);
             window.removeEventListener('mousemove', onMouse);
@@ -208,8 +181,8 @@ export default function HeroCity({ currentLang }) {
     const titleOut = Math.min(1, progress / 0.12);
     const es = currentLang === 'es';
     const frameNow = shownFrame;
-    const stopIdx = IS_BLANCA ? STOPS.findIndex((s) => frameNow >= s.from && frameNow <= s.to + 0.5) : -1;
-    const stop = stopIdx >= 0 ? STOPS[stopIdx] : null;
+    const stopIdx = STOP_LIST.findIndex((s) => frameNow >= s.from && frameNow <= s.to + 0.5);
+    const stop = stopIdx >= 0 ? STOP_LIST[stopIdx] : null;
     const showStop = stop && progress > 0.07 && stageOut < 0.5;
     const cat = stop ? CATEGORIES_CONFIG[stop.key] : null;
 
@@ -224,13 +197,17 @@ export default function HeroCity({ currentLang }) {
                     className={`city-canvas ${ready ? 'is-ready' : ''} ${hover ? 'is-pointing' : ''}`}
                     onClick={() => hover && navigate(`/category/${hover.cat}?p=0`)}
                 />
+                {IS_PINTADA && (
+                    <Suspense fallback={null}>
+                        <CityModel active={atEnd && stageOut < 1} shownRef={shownRef} currentLang={currentLang} />
+                    </Suspense>
+                )}
                 <div className={`city-vignette ${IS_BLANCA ? 'is-light' : ''}`} />
-                {!IS_BLANCA && <div className="city-halftone" aria-hidden="true" />}
 
                 {showStop && cat && (
                     <div key={stop.key} className="city-stop">
                         <span className="city-stop-num">
-                            {String(stopIdx + 1).padStart(2, '0')}<small> / {String(STOPS.length).padStart(2, '0')}</small>
+                            {String(stopIdx + 1).padStart(2, '0')}<small> / {String(STOP_LIST.length).padStart(2, '0')}</small>
                         </span>
                         <h2 className="city-stop-title">{es ? cat.title : cat.title_en}</h2>
                         <Link to={`/category/${stop.key}?p=0`} className="city-stop-cta">

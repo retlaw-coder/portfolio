@@ -1,0 +1,178 @@
+/* Modelo 3D sobre el último cuadro del recorrido.
+   El lienzo va debajo de la viñeta, como la imagen; el texto y los controles, encima. */
+.city-end {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.city-end-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+/* fondo: el cielo nocturno del render, para que al mover el modelo no asome el cuadro de atrás */
+.city-end-canvas.is-on {
+  opacity: 1;
+  background: radial-gradient(ellipse 90% 60% at 50% 0%, #7486b2 0%, #4d6191 45%, #2a3557 80%, #1a2238 100%);
+}
+
+.city-end-copy {
+  position: absolute;
+  z-index: 5;
+  left: clamp(18px, 5vw, 80px);
+  bottom: clamp(60px, 11vh, 120px);
+  max-width: min(420px, 80vw);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.city-end.is-active .city-end-copy {
+  opacity: 1;
+  transform: none;
+}
+
+.city-model-kicker {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--accent-color);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
+}
+
+.city-model-text {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #fff;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
+}
+
+/* botón y panel: los mismos de la portada anterior */
+.city-model-toggle {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  z-index: 5;
+  background: rgba(5, 5, 5, 0.9);
+  color: var(--accent-color);
+  border: 1px solid var(--accent-color);
+  padding: 12px 24px;
+  border-radius: 5px;
+  font-family: monospace;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.city-end.is-active .city-model-toggle {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.city-model-toggle:hover:not(:disabled),
+.city-model-toggle.is-open {
+  background: rgba(255, 51, 51, 0.9);
+  color: #fff;
+}
+
+.city-model-toggle:disabled {
+  cursor: default;
+  color: var(--text-secondary);
+  border-color: var(--border-dim);
+}
+
+.city-model-panel {
+  position: absolute;
+  top: 90px;
+  right: 20px;
+  z-index: 5;
+  min-width: 300px;
+  max-height: calc(100% - 170px);
+  overflow-y: auto;
+  padding: 20px;
+  background: rgba(5, 5, 5, 0.95);
+  color: #e0e0e0;
+  border: 1px solid var(--border-dim);
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  pointer-events: auto;
+}
+
+.city-model-panel h3 {
+  margin: 0 0 15px;
+  color: var(--accent-color);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.city-model-panel h4 {
+  margin: 20px 0 10px;
+  color: var(--accent-color);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cm-slider {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.cm-slider input {
+  display: block;
+  width: 100%;
+}
+
+.city-model-reset {
+  width: 100%;
+  margin-top: 20px;
+  padding: 10px 0;
+  background: rgba(255, 51, 51, 0.1);
+  border: 1px solid var(--accent-color);
+  color: var(--accent-color);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.city-model-reset:hover {
+  background: var(--accent-color);
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .city-model-panel {
+    left: 12px;
+    right: 12px;
+    min-width: 0;
+  }
+
+  .city-end-copy {
+    bottom: 90px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .city-end-canvas,
+  .city-end-copy,
+  .city-model-toggle {
+    transition: none;
+  }
+}

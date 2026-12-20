@@ -27,7 +27,7 @@ function ScrollToTop() {
 // Wrapper to apply hooks that need routing context
 function AppContent() {
     const [isLoading, setIsLoading] = useState(true);
-    const [currentLang, setCurrentLang] = useState('es');
+    const [currentLang, setCurrentLang] = useState('en');
     const [showContactModal, setShowContactModal] = useState(false);
     const location = useLocation();
 
@@ -146,8 +146,8 @@ function HomePage({ currentLang, onContactClick }) {
                 </div>
                 <p className="cv-intro">
                     {es
-                        ? 'Soy editor de video y diseñador multimedia en Buenos Aires. Edito anuncios, contenido para redes y videos inmobiliarios, produzco anuncios con IA generativa y también diseño y programo apps web. Trabajo de forma remota, en español e inglés (C2).'
-                        : "I'm a video editor and multimedia designer based in Buenos Aires. I edit ads, social media content and real estate videos, produce ads with generative AI, and also design and build web apps. I work remotely, in English (C2) and Spanish."}
+                        ? 'Soy diseñador multimedia y editor de video en Buenos Aires. Edité más de 200 videos, entre anuncios y contenido para redes de emprendimientos locales y marcas internacionales, y produzco anuncios de performance con IA generativa: 10 por semana, cada uno con 4 hooks para testear. Desde el diseño también hago 3D en Blender y apps web en React que negocios usan en su operación diaria. Trabajo de forma remota, en español e inglés (C2).'
+                        : "I'm a multimedia designer and video editor based in Buenos Aires. I've edited 200+ videos, from ads to social content for local businesses and international brands, and I produce performance ads with generative AI: 10 a week, each with 4 hooks for testing. My design background also covers 3D in Blender and React web apps that businesses run on every day. I work remotely in English (C2) and Spanish."}
                 </p>
                 <div className="cv-grid">
                     <div className="cv-col">
@@ -217,13 +217,8 @@ function HomePage({ currentLang, onContactClick }) {
                             <small>{es ? 'Remoto · clientes en Argentina, Países Bajos y EE. UU.' : 'Remote · clients in Argentina, the Netherlands and the US'}</small>
                         </div>
                         <div className="cv-entry">
-                            <span className="year">/// 2021 - 2025</span>
-                            <p>{es ? 'Ayudante de Cátedra, Desarrollo de Juegos y Diseño Interactivo' : 'Teaching Assistant, Game Development & Interactive Design'}</p>
-                            <small>{es ? 'Facultad de Artes, UNLP · más de 300 estudiantes' : 'Facultad de Artes, UNLP · 300+ students'}</small>
-                        </div>
-                        <div className="cv-entry">
-                            <span className="year">/// {es ? '80% APROBADO' : '80% COMPLETED'}</span>
-                            <p>{es ? 'Diseño Multimedial' : 'Multimedia Design'}</p>
+                            <span className="year">/// {es ? '2020 - HOY' : '2020 - PRESENT'}</span>
+                            <p>{es ? 'Diseño Multimedial (en curso)' : 'Multimedia Design (in progress)'}</p>
                             <small>Universidad Nacional de La Plata</small>
                         </div>
                     </div>

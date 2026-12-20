@@ -6,15 +6,14 @@ import './WorkAreas.css';
 
 const BASE = import.meta.env.BASE_URL;
 
-// Página de historieta: cada área es una viñeta. Los cortes en diagonal de bordes vecinos
-// son paralelos, así la calle entre viñetas tiene siempre el mismo ancho.
+// Una tarjeta por área; la grilla da más lugar a edición, el trabajo principal.
 const PANELS = [
-    { key: 'editing', area: 'a', clip: 'polygon(0 0, 100% 0, calc(100% - 28px) 100%, 0 100%)' },
-    { key: 'apps', area: 'b', clip: 'polygon(28px 0, 100% 0, 100% calc(100% - 22px), 14px 100%)' },
-    { key: 'ai-videos', area: 'c', clip: 'polygon(14px 22px, 100% 0, 100% 100%, 0 100%)' },
-    { key: '3d', area: 'd', clip: 'polygon(0 0, 100% 0, calc(100% - 24px) 100%, 0 100%)' },
-    { key: 'design', area: 'e', clip: 'polygon(24px 0, calc(100% - 24px) 0, 100% 100%, 0 100%)' },
-    { key: 'drawing', area: 'f', clip: 'polygon(0 0, 100% 0, 100% 100%, 24px 100%)' },
+    { key: 'editing', area: 'a' },
+    { key: 'apps', area: 'b' },
+    { key: 'ai-videos', area: 'c' },
+    { key: '3d', area: 'd' },
+    { key: 'design', area: 'e' },
+    { key: 'drawing', area: 'f' },
 ];
 
 // Clips cortos (5 s, sin audio) que se reproducen al pasar el mouse
@@ -42,13 +41,13 @@ function Panel({ panel, es }) {
     return (
         <Link
             to={`/category/${panel.key}?p=0`}
-            className={`comic-panel comic-panel--${panel.area}`}
+            className={`area-card area-card--${panel.area}`}
             onMouseEnter={play}
             onMouseLeave={stop}
             onFocus={play}
             onBlur={stop}
         >
-            <span className="comic-ink" style={{ clipPath: panel.clip }}>
+            <span className="area-media">
                 <img src={data.img} alt="" loading="lazy" />
                 {hasPreview && (
                     <video
@@ -61,11 +60,10 @@ function Panel({ panel, es }) {
                         aria-hidden="true"
                     />
                 )}
-                <span className="comic-dots" aria-hidden="true" />
             </span>
-            <span className="comic-caption">
-                <span className="comic-caption-title">{title}</span>
-                <span className="comic-caption-count">
+            <span className="area-label">
+                <span className="area-label-title">{title}</span>
+                <span className="area-label-count">
                     {n} {es ? (n === 1 ? 'proyecto' : 'proyectos') : n === 1 ? 'project' : 'projects'}
                 </span>
             </span>
@@ -76,9 +74,9 @@ function Panel({ panel, es }) {
 export default function WorkAreas({ currentLang }) {
     const es = currentLang === 'es';
     return (
-        <section className="comic-page" id="projects-start">
-            <h2 className="comic-page-title">{es ? 'Áreas de trabajo' : 'Work areas'}</h2>
-            <div className="comic-grid">
+        <section className="areas-page" id="projects-start">
+            <h2 className="areas-page-title">{es ? 'Áreas de trabajo' : 'Work areas'}</h2>
+            <div className="areas-grid">
                 {PANELS.map((p) => (
                     <Panel key={p.key} panel={p} es={es} />
                 ))}

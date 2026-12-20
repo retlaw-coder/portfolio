@@ -1,23 +1,16 @@
-/* Áreas de trabajo como página de historieta: papel de diario, viñetas con tinta negra,
-   cortes en diagonal y rótulos amarillos. Continúa el lenguaje del recorrido de la portada. */
-.comic-page {
-  --paper: #e8e5dc;
-  --ink: #0d0b12;
-  --caption: #ffdf3d;
+/* Áreas de trabajo: grilla de tarjetas oscuras con el lenguaje del sitio
+   (fondo #050505, bordes finos, rojo de acento, etiquetas en Space Mono). */
+.areas-page {
   position: relative;
   z-index: 10;
-  background-color: var(--paper);
-  /* trama de puntos de imprenta sobre el papel */
-  background-image: radial-gradient(circle, rgba(13, 11, 18, 0.13) 1px, transparent 1.4px);
-  background-size: 7px 7px;
-  color: var(--ink);
+  background-color: var(--bg-color);
+  color: var(--text-color);
   padding: clamp(90px, 10vw, 150px) 5vw clamp(70px, 8vw, 120px);
-  /* el papel entra cortado en diagonal, como otra viñeta */
-  clip-path: polygon(0 clamp(30px, 4vw, 70px), 100% 0, 100% 100%, 0 100%);
-  margin-top: calc(-1 * clamp(30px, 4vw, 70px));
+  border-top: 1px solid var(--border-dim);
 }
 
-.comic-page-title {
+/* el título conserva su letra: Space Grotesk pesada con tintas corridas */
+.areas-page-title {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(3rem, 8.5vw, 8.5rem);
@@ -26,11 +19,11 @@
   text-transform: uppercase;
   margin: 0 0 clamp(28px, 4vw, 56px);
   max-width: 11ch;
-  /* tintas corridas, igual que el nombre en la portada */
+  color: #fff;
   text-shadow: -4px 0 0 rgba(255, 30, 150, 0.75), 4px 0 0 rgba(0, 190, 235, 0.7);
 }
 
-.comic-grid {
+.areas-grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   grid-template-rows: repeat(2, clamp(190px, 21vw, 330px)) clamp(220px, 24vw, 380px);
@@ -38,140 +31,160 @@
     "a a a a a a a b b b b b"
     "a a a a a a a c c c c c"
     "d d d d d e e e e f f f";
-  gap: 16px 14px;
+  gap: 14px;
 }
 
-.comic-panel--a { grid-area: a; }
-.comic-panel--b { grid-area: b; }
-.comic-panel--c { grid-area: c; }
-.comic-panel--d { grid-area: d; }
-.comic-panel--e { grid-area: e; }
-.comic-panel--f { grid-area: f; }
+.area-card--a { grid-area: a; }
+.area-card--b { grid-area: b; }
+.area-card--c { grid-area: c; }
+.area-card--d { grid-area: d; }
+.area-card--e { grid-area: e; }
+.area-card--f { grid-area: f; }
 
-.comic-panel {
+.area-card {
   position: relative;
   display: block;
-  color: var(--ink);
-  /* contorno de tinta que sigue el recorte diagonal */
-  filter:
-    drop-shadow(3px 0 0 var(--ink)) drop-shadow(-3px 0 0 var(--ink))
-    drop-shadow(0 3px 0 var(--ink)) drop-shadow(0 -3px 0 var(--ink));
+  overflow: hidden;
+  color: var(--text-color);
+  background: #0b0b0b;
+  border: 1px solid var(--border-dim);
   outline: none;
+  transition: border-color 0.3s ease;
 }
 
-.comic-ink {
+.area-media {
   position: absolute;
   inset: 0;
-  overflow: hidden;
-  background: var(--ink);
 }
 
-.comic-ink img,
-.comic-ink video {
+.area-media img,
+.area-media video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.35s ease;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.35s ease, filter 0.35s ease;
 }
 
-.comic-ink video {
+.area-media img {
+  filter: grayscale(0.35) brightness(0.78);
+}
+
+.area-media video {
   opacity: 0;
 }
 
-.comic-dots {
+/* sombra inferior para que el rótulo se lea sobre cualquier imagen */
+.area-media::after {
+  content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(circle, rgba(13, 11, 18, 0.4) 1.1px, transparent 1.6px);
-  background-size: 6px 6px;
-  mix-blend-mode: multiply;
-  transition: opacity 0.35s ease;
+  background: linear-gradient(to top, rgba(5, 5, 5, 0.85), rgba(5, 5, 5, 0.1) 55%, transparent);
+  pointer-events: none;
 }
 
-.comic-caption {
+.area-label {
   position: absolute;
-  top: 14px;
   left: 18px;
+  right: 18px;
+  bottom: 16px;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 8px 12px 9px;
-  background: var(--caption);
-  border: 3px solid var(--ink);
-  box-shadow: 5px 5px 0 var(--ink);
-  transform: rotate(-1.5deg);
-  transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1);
-  max-width: calc(100% - 40px);
+  gap: 6px;
 }
 
-.comic-panel--c .comic-caption { top: 34px; }
-.comic-panel--e .comic-caption { left: 36px; }
-
-.comic-caption-title {
+.area-label-title {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(1.15rem, 1.9vw, 1.9rem);
   line-height: 1;
   letter-spacing: -0.02em;
   text-transform: uppercase;
+  color: #fff;
 }
 
-.comic-panel--a .comic-caption-title {
+.area-card--a .area-label-title {
   font-size: clamp(1.6rem, 3.4vw, 3.4rem);
 }
 
-.comic-caption-count {
+.area-label-count {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
 }
 
-/* al pasar el mouse la viñeta cobra vida: video, color pleno, rótulo que salta */
+.area-label-count::before {
+  content: "// ";
+  color: var(--accent-color);
+}
+
+/* esquina de acento, como los marcos del cursor */
+.area-card::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  border-top: 1px solid var(--accent-color);
+  border-right: 1px solid var(--accent-color);
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  transform: translate(-4px, 4px);
+}
+
+/* al pasar el mouse: video, color pleno y borde rojo */
 @media (hover: hover) and (pointer: fine) {
-  .comic-panel:hover .comic-ink img,
-  .comic-panel:hover .comic-ink video {
-    transform: scale(1.05);
+  .area-card:hover {
+    border-color: rgba(255, 51, 51, 0.6);
   }
 
-  .comic-panel:hover .comic-ink video,
-  .comic-panel:focus-visible .comic-ink video {
+  .area-card:hover::before {
+    opacity: 1;
+    transform: none;
+  }
+
+  .area-card:hover .area-media img,
+  .area-card:hover .area-media video {
+    transform: scale(1.04);
+    filter: none;
+  }
+
+  .area-card:hover .area-media video,
+  .area-card:focus-visible .area-media video {
     opacity: 1;
   }
-
-  .comic-panel:hover .comic-dots {
-    opacity: 0;
-  }
-
-  .comic-panel:hover .comic-caption {
-    transform: rotate(-3deg) translate(-3px, -4px);
-  }
 }
 
-.comic-panel:focus-visible .comic-caption {
-  outline: 3px solid var(--accent-color);
-  outline-offset: 4px;
+.area-card:focus-visible {
+  border-color: var(--accent-color);
 }
 
-/* entrada: las viñetas aparecen una tras otra al llegar a la página */
-.comic-panel {
+/* entrada: las tarjetas aparecen una tras otra */
+.area-card {
   opacity: 0;
-  transform: translateY(24px) rotate(0.6deg);
-  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: translateY(24px);
+  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease;
 }
 
-.comic-panel.visible {
+.area-card.visible {
   opacity: 1;
   transform: none;
 }
 
-.comic-panel:nth-child(2) { transition-delay: 0.07s; }
-.comic-panel:nth-child(3) { transition-delay: 0.14s; }
-.comic-panel:nth-child(4) { transition-delay: 0.21s; }
-.comic-panel:nth-child(5) { transition-delay: 0.28s; }
-.comic-panel:nth-child(6) { transition-delay: 0.35s; }
+.area-card:nth-child(2) { transition-delay: 0.07s; }
+.area-card:nth-child(3) { transition-delay: 0.14s; }
+.area-card:nth-child(4) { transition-delay: 0.21s; }
+.area-card:nth-child(5) { transition-delay: 0.28s; }
+.area-card:nth-child(6) { transition-delay: 0.35s; }
 
 @media (max-width: 900px) {
-  .comic-grid {
+  .areas-grid {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: none;
     grid-auto-rows: clamp(170px, 42vw, 300px);
@@ -182,39 +195,31 @@
       "d d"
       "e f";
   }
-
-  .comic-panel--c .comic-caption { top: 14px; }
-  .comic-panel--e .comic-caption { left: 18px; }
-
-  /* en pantallas angostas las viñetas quedan rectas: los cortes no coinciden al reacomodarse */
-  .comic-ink {
-    clip-path: none !important;
-  }
 }
 
 @media (max-width: 520px) {
-  .comic-grid {
+  .areas-grid {
     grid-template-columns: 1fr;
     grid-template-areas: "a" "b" "c" "d" "e" "f";
     grid-auto-rows: 58vw;
   }
 
-  .comic-caption {
-    left: 12px;
-    top: 12px;
+  .area-label {
+    left: 14px;
+    bottom: 12px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .comic-panel,
-  .comic-panel.visible {
+  .area-card,
+  .area-card.visible {
     opacity: 1;
     transform: none;
     transition: none;
   }
 
-  .comic-caption,
-  .comic-ink img {
+  .area-media img,
+  .area-media video {
     transition: none;
   }
 }

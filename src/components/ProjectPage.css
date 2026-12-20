@@ -1,16 +1,13 @@
-/* Página de proyecto con el mismo lenguaje de historieta que "Áreas de trabajo":
-   papel de diario, viñetas con contorno de tinta, rótulos amarillos y tintas corridas. */
+/* Página de proyecto con el lenguaje del sitio: fondo #050505, bordes finos,
+   rojo de acento, vidrio esmerilado y títulos con tintas corridas. */
 .pp {
-  --paper: #e8e5dc;
-  --ink: #0d0b12;
-  --caption: #ffdf3d;
+  --panel: #0b0b0b;
+  --glass: rgba(5, 5, 5, 0.6);
   --magenta: rgba(255, 30, 150, 0.75);
   --cyan: rgba(0, 190, 235, 0.7);
   min-height: 100vh;
-  background-color: var(--paper);
-  background-image: radial-gradient(circle, rgba(13, 11, 18, 0.13) 1px, transparent 1.4px);
-  background-size: 7px 7px;
-  color: var(--ink);
+  background-color: var(--bg-color);
+  color: var(--text-color);
   padding: 104px clamp(20px, 5vw, 90px) 90px;
   animation: pp-in 0.45s ease-out;
 }
@@ -34,16 +31,16 @@
   align-items: center;
   gap: 10px;
   padding: 9px 12px;
-  border: 2px solid var(--ink);
-  background: var(--paper);
-  color: var(--ink);
+  border: 1px solid var(--border-dim);
+  background: transparent;
+  color: var(--text-secondary);
   font-family: var(--font-mono);
   font-size: 0.74rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   text-decoration: none;
   white-space: nowrap;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 }
 
 .pp-chapter-num {
@@ -53,22 +50,22 @@
 .pp-chapter-count {
   min-width: 22px;
   padding: 1px 6px;
-  background: var(--ink);
-  color: var(--paper);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-color);
   text-align: center;
   font-size: 0.68rem;
 }
 
 .pp-chapter:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 3px 3px 0 var(--ink);
+  border-color: rgba(255, 51, 51, 0.6);
+  color: #fff;
 }
 
 .pp-chapter.is-active {
-  background: var(--caption);
+  border-color: var(--accent-color);
+  background: rgba(255, 51, 51, 0.12);
+  color: #fff;
   font-weight: 700;
-  transform: rotate(-1.5deg);
-  box-shadow: 4px 4px 0 var(--ink);
 }
 
 .pp-chapter.is-active .pp-chapter-num {
@@ -89,9 +86,7 @@
 .pp-kicker {
   display: inline-block;
   margin-bottom: 14px;
-  padding: 4px 9px;
-  background: var(--ink);
-  color: var(--caption);
+  color: var(--accent-color);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   text-transform: uppercase;
@@ -108,6 +103,7 @@
   margin: 0;
   overflow-wrap: anywhere;
   text-wrap: balance;
+  color: #fff;
   text-shadow: -3px 0 0 var(--magenta), 3px 0 0 var(--cyan);
 }
 
@@ -115,7 +111,7 @@
   margin: 14px 0 0;
   font-family: var(--font-mono);
   font-size: clamp(0.85rem, 1.1vw, 1rem);
-  color: rgba(13, 11, 18, 0.72);
+  color: var(--text-secondary);
 }
 
 /* ---------- Viñeta principal + notas ---------- */
@@ -144,12 +140,8 @@
 .pp .main-display-container {
   aspect-ratio: 16 / 9;
   max-height: 72vh;
-  border: 3px solid var(--ink);
-  box-shadow: 8px 8px 0 var(--ink);
-  /* donde el material no llena la viñeta queda trama, no un negro plano */
-  background-color: #17131f;
-  background-image: radial-gradient(circle, rgba(232, 229, 220, 0.09) 1px, transparent 1.5px);
-  background-size: 6px 6px;
+  border: 1px solid var(--border-dim);
+  background-color: var(--panel);
 }
 
 .pp .main-display-media {
@@ -161,30 +153,31 @@
   to { opacity: 1; }
 }
 
-/* Flechas: cuadrados de tinta a media altura, no franjas a lo alto */
+/* Flechas: cuadrados de vidrio a media altura, no franjas a lo alto */
 .pp .nav-sidebar-btn {
   top: 50%;
   bottom: auto;
   width: 46px;
   height: 46px;
   margin-top: -23px;
-  border: 2px solid var(--ink);
-  background: var(--paper);
-  backdrop-filter: none;
-  box-shadow: 3px 3px 0 var(--ink);
+  border: 1px solid var(--border-dim);
+  background: var(--glass);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .pp .prev-btn { left: 14px; }
 .pp .next-btn { right: 14px; }
 
 .pp .nav-sidebar-btn .arrow-icon {
-  color: var(--ink) !important;
+  color: #fff !important;
   font-size: 1.25rem;
   text-shadow: none;
 }
 
 .pp .nav-sidebar-btn:hover {
-  background: var(--caption);
+  border-color: var(--accent-color);
+  background: rgba(255, 51, 51, 0.2);
 }
 
 .pp .nav-sidebar-btn:hover .arrow-icon {
@@ -194,20 +187,22 @@
 
 .pp .nav-sidebar-btn:focus-visible {
   opacity: 1;
-  outline: 3px solid var(--caption);
+  outline: 2px solid var(--accent-color);
   outline-offset: 2px;
 }
 
-/* Número de página, como en una historieta */
+/* Número de página */
 .display-counter {
   position: absolute;
   top: 12px;
   left: 12px;
   z-index: 21;
-  padding: 3px 9px;
-  background: var(--caption);
-  border: 2px solid var(--ink);
-  color: var(--ink);
+  padding: 4px 10px;
+  background: var(--glass);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border-dim);
+  color: #fff;
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: 0.85rem;
@@ -232,11 +227,11 @@
   position: relative;
   width: 124px;
   height: 74px;
-  border: 2px solid var(--ink);
-  background: var(--ink);
+  border: 1px solid var(--border-dim);
+  background: var(--panel);
   opacity: 1;
-  filter: grayscale(0.85) contrast(0.9);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+  filter: grayscale(0.85) brightness(0.8);
+  transition: border-color 0.2s ease, filter 0.2s ease;
 }
 
 .pp .thumb-item.is-own {
@@ -245,23 +240,17 @@
 
 .pp .thumb-item:hover {
   opacity: 1;
-  border-color: var(--ink);
+  border-color: rgba(255, 255, 255, 0.4);
   filter: none;
-  transform: translate(-2px, -2px);
-  box-shadow: 3px 3px 0 var(--ink);
 }
 
 .pp .thumb-item.active {
-  border-width: 2px;
-  border-color: var(--ink);
-  outline: 3px solid var(--caption);
-  outline-offset: -5px;
-  transform: translate(-3px, -3px);
-  box-shadow: 4px 4px 0 var(--ink);
+  border-color: var(--accent-color);
+  filter: none;
 }
 
 .pp .thumb-item:focus-visible {
-  outline: 3px solid var(--magenta);
+  outline: 2px solid var(--accent-color);
   outline-offset: 2px;
 }
 
@@ -270,8 +259,8 @@
   right: 5px;
   bottom: 4px;
   font-size: 0.6rem;
-  color: var(--paper);
-  text-shadow: 0 0 3px var(--ink);
+  color: #fff;
+  text-shadow: 0 0 3px #000;
   pointer-events: none;
 }
 
@@ -283,7 +272,7 @@
   height: 74px;
   padding: 0 4px 0 14px;
   margin-left: 6px;
-  border-left: 3px solid var(--ink);
+  border-left: 1px solid var(--border-dim);
   font-family: var(--font-mono);
   text-transform: uppercase;
   white-space: nowrap;
@@ -307,7 +296,7 @@
   opacity: 1;
 }
 
-/* Notas: rótulo amarillo, herramientas y enlace */
+/* Notas: descripción, herramientas y enlace */
 .pp-notes {
   grid-area: notes;
   display: flex;
@@ -328,13 +317,12 @@
 .pp-caption {
   margin: 0;
   padding: 20px 22px;
-  background: var(--caption);
-  border: 2.5px solid var(--ink);
-  box-shadow: 6px 6px 0 var(--ink);
-  transform: rotate(-0.8deg);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-dim);
+  border-left: 2px solid var(--accent-color);
   font-size: 1.02rem;
   line-height: 1.6;
-  color: var(--ink);
+  color: var(--text-color);
 }
 
 .pp-stack-label {
@@ -358,36 +346,30 @@
 
 .pp-stack li {
   padding: 5px 10px;
-  background: var(--paper);
-  border: 2px solid var(--ink);
-  box-shadow: 2px 2px 0 var(--ink);
+  border: 1px solid var(--border-dim);
+  color: var(--text-color);
   font-family: var(--font-mono);
   font-size: 0.75rem;
 }
-
-.pp-stack li:nth-child(odd) { transform: rotate(-1deg); }
-.pp-stack li:nth-child(even) { transform: rotate(0.8deg); }
 
 .pp-button {
   display: inline-block;
   align-self: flex-start;
   padding: 12px 18px;
-  background: var(--ink);
-  color: var(--paper);
-  border: 2px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--accent-color);
+  background: transparent;
+  color: #fff;
+  border: 1px solid var(--accent-color);
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 700;
   text-transform: uppercase;
   text-decoration: none;
   letter-spacing: 0.04em;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: background-color 0.2s ease;
 }
 
 .pp-button:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--accent-color);
+  background: var(--accent-color);
 }
 
 /* ---------- Anterior / siguiente ---------- */
@@ -404,13 +386,13 @@
   flex-direction: column;
   gap: 10px;
   padding: clamp(18px, 2.4vw, 30px);
-  background: var(--ink);
-  color: var(--paper);
-  border: 3px solid var(--ink);
+  background: var(--panel);
+  color: var(--text-color);
+  border: 1px solid var(--border-dim);
   text-align: left;
   font: inherit;
   cursor: pointer;
-  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .pp-pager-next {
@@ -442,10 +424,8 @@
 
 .pp-pager-card:hover,
 .pp-pager-card:focus-visible {
-  background: var(--caption);
-  color: var(--ink);
-  transform: translate(-3px, -3px);
-  box-shadow: 6px 6px 0 var(--ink);
+  border-color: var(--accent-color);
+  background: rgba(255, 51, 51, 0.08);
   outline: none;
 }
 
@@ -454,9 +434,8 @@
   max-width: 720px;
   margin: 6vh auto 0;
   padding: clamp(28px, 4vw, 48px);
-  background: var(--paper);
-  border: 3px solid var(--ink);
-  box-shadow: 8px 8px 0 var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--border-dim);
 }
 
 .pp-empty p {
@@ -475,10 +454,6 @@
 
   .pp-title {
     font-size: clamp(2.2rem, 7vw, 4rem);
-  }
-
-  .pp-caption {
-    transform: none;
   }
 }
 
@@ -501,17 +476,12 @@
     display: none;
   }
 
-  .pp-chapter.is-active {
-    transform: none;
-  }
-
   .pp-title {
     text-shadow: -2px 0 0 var(--magenta), 2px 0 0 var(--cyan);
   }
 
   .pp .main-display-container {
     aspect-ratio: 4 / 3;
-    box-shadow: 5px 5px 0 var(--ink);
   }
 
   .pp .main-display-container.is-vertical {
@@ -541,11 +511,5 @@
   .pp-head,
   .pp .main-display-media {
     animation: none;
-  }
-
-  .pp-chapter.is-active,
-  .pp-caption,
-  .pp-stack li {
-    transform: none;
   }
 }
