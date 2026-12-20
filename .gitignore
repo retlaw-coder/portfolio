@@ -24,3 +24,46 @@ dist-ssr
 
 # Internal documentation
 iniciar.bat
+
+# Solo en la compu: archivos de trabajo y recursos que la web publicada no usa
+.claude/
+build.js
+/*.png
+public/assets/recorrido/
+public/assets/recorrido-blanca/
+public/assets/recorrido-sv/
+/public/assets/gris 3.webp
+/public/assets/gris 4.webp
+/public/assets/gris 5.webp
+/public/assets/gris-1.webp
+/public/assets/gris-2.webp
+/public/assets/gris-4.webp
+/public/assets/gris-6.webp
+/public/assets/p24_thumb.jpg
+/public/assets/p25_thumb.jpg
+/public/assets/p26_thumb.jpg
+/public/assets/p27_thumb.jpg
+/public/assets/p28_thumb.jpg
+/public/assets/p29_thumb.jpg
+/public/assets/p2_2.webp
+/public/assets/p2_v0.mp4
+/public/assets/p2_v0_poster.webp
+/public/assets/p2_v1.mp4
+/public/assets/p2_v1_poster.webp
+/public/assets/p2_v2.mp4
+/public/assets/p2_v2_poster.webp
+/public/assets/p2_v3.mp4
+/public/assets/p2_v3_poster.webp
+/public/assets/p3_0_thumb.webp
+/public/assets/p5_4v.webp
+/public/assets/p5_5.webp
+/public/assets/p5_6.webp
+/public/assets/p5_7.webp
+/public/assets/p5_8.webp
+/public/assets/p7_1.webp
+/public/assets/p7_2.webp
+/public/assets/p8_1.webp
+/public/assets/p9_v1.mp4
+/public/assets/p9_v1_poster.webp
+/public/assets/p9_v2.mp4
+/public/assets/p9_v2_poster.webp
