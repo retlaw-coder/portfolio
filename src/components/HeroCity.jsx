@@ -13,7 +13,7 @@ const CityModel = lazy(() => import('./CityModel'));
 // Un edificio por categoría, en el orden del recorrido (cuadros según ciudad_blanca/build_cb.py)
 const STOPS = [
     { key: 'editing', building: 'Teatro Argentino', from: 0, to: 229 },
-    { key: 'ai-videos', building: 'Grand Brizzo', from: 230, to: 429 },
+    { key: 'editing', building: 'Grand Brizzo', from: 230, to: 429 },
     { key: 'apps', building: 'Legislatura', from: 430, to: 639 },
     { key: 'drawing', building: 'MAM · Museo de Arte Municipal', from: 640, to: 839 },
     { key: 'design', building: 'Colegio San José', from: 840, to: 1039 },
@@ -23,8 +23,7 @@ const STOPS = [
 // ciudad pintada: una categoría por tramo del recorrido (sin edificio asignado).
 // El último tramo termina antes del cuadro final, donde aparece el texto del modelo 3D.
 const STOPS_PINTADA = [
-    { key: 'editing', from: 90, to: 250 },
-    { key: 'ai-videos', from: 270, to: 450 },
+    { key: 'editing', from: 90, to: 450 },
     { key: 'apps', from: 470, to: 640 },
     { key: 'drawing', from: 660, to: 840 },
     { key: 'design', from: 860, to: 1020 },

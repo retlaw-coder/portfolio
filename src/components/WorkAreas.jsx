@@ -10,14 +10,13 @@ const BASE = import.meta.env.BASE_URL;
 const PANELS = [
     { key: 'editing', area: 'a' },
     { key: 'apps', area: 'b' },
-    { key: 'ai-videos', area: 'c' },
-    { key: '3d', area: 'd' },
-    { key: 'design', area: 'e' },
-    { key: 'drawing', area: 'f' },
+    { key: '3d', area: 'c' },
+    { key: 'design', area: 'd' },
+    { key: 'drawing', area: 'e' },
 ];
 
 // Clips cortos (5 s, sin audio) que se reproducen al pasar el mouse
-const PREVIEWS = { editing: 1, apps: 1, 'ai-videos': 1, '3d': 1, design: 1 };
+const PREVIEWS = { editing: 1, apps: 1, '3d': 1, design: 1 };
 
 const countOf = (key) => projectsData.filter((p) => p.category.toLowerCase() === key).length;
 

@@ -6,14 +6,15 @@
     "title_en": "The Best Burgers – POS System",
     "subtitle": "Sistema de Punto de Venta",
     "subtitle_en": "Point of Sale System",
-    "desc": "POS a medida para una hamburguesería que reemplazó las comandas en papel: el local pasó de 2 personas tomando pedidos a 1. Incluye pedidos en tiempo real, panel de cocina, caja con filtros por período, impresión de comandas y recibos, pagos divididos y reportes de ventas. El panel de administración funciona como app de escritorio con Electron.",
-    "desc_en": "Custom POS for a burger restaurant that replaced handwritten tickets: order-taking went from 2 people to 1. Includes real-time orders, a kitchen display, a cash register with period filters, ticket and receipt printing, split payments and sales reports. The admin panel runs as a desktop app built with Electron.",
+    "desc": "POS a medida para una hamburguesería que reemplazó las comandas en papel: el local pasó de 2 personas tomando pedidos a 1. Permite cargar varios pedidos en paralelo, seguir su estado, cobrar en efectivo, transferencia o dividido entre ambos, e imprimir la comanda en una impresora térmica. Incluye caja con totales por período, precios y promos editables, y cálculo de direcciones de La Plata para los envíos. Corre como app de escritorio con Electron y una base local, así que no depende de internet.",
+    "desc_en": "Custom POS for a burger shop that replaced handwritten tickets: order-taking went from 2 people to 1. Staff can take several orders in parallel, track their status, charge in cash, bank transfer or a split of both, and print tickets on a thermal printer. It includes a cash register with totals by period, editable prices and promos, and La Plata address lookup for deliveries. It runs as an Electron desktop app with a local database, so it works without internet.",
     "stack": [
-      "Next.js",
+      "React",
       "TypeScript",
-      "Supabase",
       "Electron",
-      "Tailwind CSS"
+      "Express",
+      "Prisma + SQLite",
+      "ESC/POS"
     ],
     "assets": [
       {
@@ -40,6 +41,11 @@
         "type": "image",
         "src": "p10_4.webp",
         "vertical": false
+      },
+      {
+        "type": "image",
+        "src": "p10_5.webp",
+        "vertical": false
       }
     ]
   },
@@ -48,17 +54,24 @@
     "category": "apps",
     "title": "Asistente Restó",
     "title_en": "Asistente Restó",
-    "subtitle": "App de gestión para restaurantes",
-    "subtitle_en": "Restaurant Management App",
-    "desc": "Aplicación web para la gestión operativa de restaurantes, hoy en uso en 2 restaurantes. Interfaz pensada para tablet, con flujos que agilizan el trabajo del personal de sala.",
-    "desc_en": "Web app for restaurant operations, currently in use at 2 restaurants. Tablet-first interface with flows that speed up front-of-house work.",
+    "subtitle": "Carta digital + panel de gestión",
+    "subtitle_en": "Digital Menu + Management Panel",
+    "desc": "Web app para restaurantes, hoy en uso en 2 locales: el cliente abre la carta desde un QR o un link y arma su pedido desde el celular, sin instalar nada. El dueño la administra desde un panel: edita platos y precios, destaca u oculta productos, diseña la carta con vista previa en vivo, genera el QR para las mesas y recibe los pedidos en tiempo real, pagados con Mercado Pago. Pensada como SaaS multi-restaurante, con roles para dueños y vendedores.",
+    "desc_en": "Web app for restaurants, currently used by 2 venues: customers open the menu from a QR code or a link and build their order on their phone, with nothing to install. Owners run it from a dashboard: they edit dishes and prices, feature or hide items, design the menu with a live preview, generate the table QR code and receive orders in real time, paid through Mercado Pago. Built as a multi-restaurant SaaS with owner and seller roles.",
     "stack": [
-      "React",
-      "JavaScript",
-      "CSS"
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "Tailwind CSS",
+      "Mercado Pago"
     ],
-    "external_link": "https://asistente-resto.vercel.app/",
+    "external_link": "https://asistente-resto.vercel.app/lamuzzainspiradora/carta",
     "assets": [
+      {
+        "type": "video",
+        "src": "p11_v0.mp4",
+        "vertical": false
+      },
       {
         "type": "image",
         "src": "p11_1.webp",
@@ -82,6 +95,136 @@
       {
         "type": "image",
         "src": "p11_5.webp",
+        "vertical": false
+      }
+    ]
+  },
+  {
+    "id": "31",
+    "category": "apps",
+    "title": "Este portfolio",
+    "title_en": "This Portfolio",
+    "subtitle": "Web personal con recorrido 3D",
+    "subtitle_en": "Personal Site with a 3D Flythrough",
+    "desc": "La web que estás viendo, diseñada y programada por mí. La portada es una ciudad que modelé e iluminé en Blender: rendericé el recorrido cuadro por cuadro y el scroll lo va avanzando, con un edificio por cada área de trabajo que lleva a sus proyectos. Al final del recorrido aparece el modelo 3D real, cargado con three.js, que se puede girar y escalar. Los cuadros se cargan de a poco para que la página arranque rápido, todo el sitio está en español e inglés y cada cambio que subo a GitHub se publica solo.",
+    "desc_en": "The site you're looking at, designed and built by me. The home page is a city I modeled and lit in Blender: I rendered the flythrough frame by frame and scrolling plays it, with one building per work area that leads to its projects. At the end of the flythrough the real 3D model appears, loaded with three.js, and you can rotate and scale it. Frames load progressively so the page starts fast, the whole site is in Spanish and English, and every change I push to GitHub is published automatically.",
+    "stack": [
+      "React",
+      "three.js",
+      "Blender",
+      "Vite",
+      "GitHub Actions"
+    ],
+    "assets": [
+      {
+        "type": "video",
+        "src": "p31_v0.mp4",
+        "vertical": false
+      },
+      {
+        "type": "image",
+        "src": "p31_1.webp",
+        "vertical": false
+      },
+      {
+        "type": "image",
+        "src": "p31_2.webp",
+        "vertical": false
+      },
+      {
+        "type": "image",
+        "src": "p31_3.webp",
+        "vertical": false
+      },
+      {
+        "type": "image",
+        "src": "p31_4.webp",
+        "vertical": false
+      }
+    ]
+  },
+  {
+    "id": "30",
+    "category": "3d",
+    "title": "La ciudad de la portada",
+    "title_en": "The City on the Front Page",
+    "subtitle": "Blender a la web / Recorrido y modelo 3D",
+    "subtitle_en": "Blender to Web / Flythrough & 3D Model",
+    "desc": "La ciudad que recorrés al entrar a este portfolio. Es un recorte de La Plata alrededor del Teatro Argentino, modelado en Blender, con nueve manzanas con texturas propias y luz de noche. El recorrido de cámara se renderizó en EEVEE en 151 cuadros que avanzan con el scroll. Para la web, el color de cada manzana se horneó en Cycles en una textura por manzana y se exportó un glb de 4,9 MB (Draco y WebP). Al final del recorrido, three.js lo muestra con la misma cámara que el último cuadro, así el modelo se puede mover sin que se note el cambio.",
+    "desc_en": "The city you fly through when you open this portfolio. It is a slice of La Plata around the Teatro Argentino, modeled in Blender, with nine blocks in my own textures and night lighting. The camera flythrough was rendered in EEVEE as 151 frames that advance with the scroll. For the web, each block's color was baked in Cycles into one texture per block and exported as a 4.9 MB glb (Draco and WebP). At the end of the flythrough, three.js shows it through the same camera as the last frame, so the model can be moved without the switch showing.",
+    "stack": [
+      "Blender",
+      "EEVEE",
+      "Cycles",
+      "three.js",
+      "React"
+    ],
+    "assets": [
+      {
+        "type": "video",
+        "src": "p30_v0.mp4",
+        "vertical": false
+      },
+      {
+        "type": "image",
+        "src": "p30_0.webp",
+        "vertical": false
+      },
+      {
+        "type": "image",
+        "src": "p30_1.webp",
+        "vertical": false
+      },
+      {
+        "type": "image",
+        "src": "p30_2.webp",
+        "vertical": false
+      },
+      {
+        "type": "image",
+        "src": "p30_3.webp",
+        "vertical": false
+      }
+    ]
+  },
+  {
+    "id": "9",
+    "category": "3d",
+    "title": "Dúplex · Breakdown 3D",
+    "title_en": "Duplex · 3D Breakdown",
+    "subtitle": "Visualización de interiores / Blender + EEVEE",
+    "subtitle_en": "Interior Visualization / Blender + EEVEE",
+    "desc": "Un dúplex completo modelado en Blender, en corte tipo maqueta para ver las dos plantas a la vez. Abajo hay living, comedor, cocina, baño y tres dormitorios; arriba, un dormitorio, un lavadero techado y un depósito, unidos por una escalera de hormigón. Pisos, paredes y maderas llevan texturas PBR. El video da cuatro vueltas y suma una capa en cada una: malla, volumen en blanco, materiales e iluminación final. Se renderizó en EEVEE con trazado de rayos, iluminación global y luz indirecta horneada, comparado contra Cycles para no perder calidad, a unos 17 segundos por cuadro en 1080p.",
+    "desc_en": "A full duplex modeled in Blender, shown as a dollhouse cutaway so both floors read at once. Downstairs there is a living room, dining room, kitchen, bathroom and three bedrooms; upstairs, a bedroom, a covered laundry room and a storage room, connected by a concrete staircase. Floors, walls and wood use PBR textures. The video orbits four times and adds one layer per lap: wireframe, clay, materials and final lighting. Rendered in EEVEE with ray tracing, global illumination and baked indirect light, checked against Cycles to keep the quality, at about 17 seconds per 1080p frame.",
+    "stack": [
+      "Blender",
+      "EEVEE",
+      "PBR"
+    ],
+    "assets": [
+      {
+        "type": "video",
+        "src": "p9_v0.mp4",
+        "vertical": false
+      },
+      {
+        "type": "image",
+        "src": "p9_1.webp",
+        "vertical": false
+      },
+      {
+        "type": "image",
+        "src": "p9_2.webp",
+        "vertical": false
+      },
+      {
+        "type": "image",
+        "src": "p9_3.webp",
+        "vertical": false
+      },
+      {
+        "type": "image",
+        "src": "p9_4.webp",
         "vertical": false
       }
     ]
@@ -142,16 +285,16 @@
   {
     "id": "3",
     "category": "3d",
-    "title": "Abstract Simulation",
-    "title_en": "Abstract Simulation",
-    "subtitle": "Motion Graphics / Shaders",
-    "subtitle_en": "Motion Graphics / Shaders",
-    "desc": "Simulación experimental generada con shaders procedurales y sistemas de partículas en EEVEE. Exploración de formas orgánicas en movimiento a través de nodos de material.",
-    "desc_en": "Experimental simulation built with procedural shaders and particle systems in EEVEE. Exploration of organic shapes in motion through material nodes.",
+    "title": "Shader abstracto",
+    "title_en": "Abstract Shader",
+    "subtitle": "Animación procedural / Shaders",
+    "subtitle_en": "Procedural Animation / Shaders",
+    "desc": "Animación abstracta hecha sin texturas de imagen, solo con shaders procedurales en Blender. Dos planos con el mismo material animado (ondas, Voronoi y ruido, con zonas emisivas y transparentes) quedan uno detrás del otro, con niebla volumétrica en el medio que les da profundidad mientras se mueve la cámara. Renderizada en Cycles.",
+    "desc_en": "An abstract animation made with no image textures, only procedural shaders in Blender. Two planes share one animated material (waves, Voronoi and noise, with emissive and transparent areas) and sit one behind the other, with volumetric fog between them that adds depth as the camera moves. Rendered in Cycles.",
     "stack": [
       "Blender",
-      "Shaders",
-      "EEVEE"
+      "Shader Nodes",
+      "Cycles"
     ],
     "assets": [
       {
@@ -193,17 +336,107 @@
     ]
   },
   {
-    "id": "5",
+    "id": "32",
     "category": "drawing",
-    "title": "Digital Illustration",
-    "title_en": "Digital Illustration",
-    "subtitle": "Ilustración 2D / Pintura Digital",
-    "subtitle_en": "2D Illustration / Digital Painting",
-    "desc": "Serie de ilustraciones digitales explorando técnicas de pintura digital y boceto rápido en Photoshop con tableta gráfica.",
-    "desc_en": "Series of digital illustrations exploring digital painting techniques and quick sketching in Photoshop with a graphics tablet.",
+    "title": "Pintura digital",
+    "title_en": "Digital Painting",
+    "subtitle": "Estudios de objetos y ambientes",
+    "subtitle_en": "Object and Environment Studies",
+    "desc": "Serie de pinturas digitales de objetos, edificios y ambientes: una cámara, un caldero, un farol, un granero, una cabaña, una puerta antigua, un bote en el río, un interior. Cada una es un ejercicio de forma, luz, color y textura de pincel. Hecho en Photoshop con tableta gráfica.",
+    "desc_en": "Series of digital paintings of objects, buildings and environments: a camera, a cauldron, a lantern, a barn, a hut, an old door, a boat on a river, an interior. Each one is an exercise in form, light, color and brush texture. Made in Photoshop with a graphics tablet.",
     "stack": [
       "Photoshop",
-      "Tablet"
+      "Tableta gráfica",
+      "Pintura digital"
+    ],
+    "assets": [
+      {
+        "type": "image",
+        "src": "p32_0.webp",
+        "vertical": true
+      },
+      {
+        "type": "image",
+        "src": "p32_5.webp",
+        "vertical": true
+      },
+      {
+        "type": "image",
+        "src": "p32_1.webp",
+        "vertical": true
+      },
+      {
+        "type": "image",
+        "src": "p32_4.webp",
+        "vertical": true
+      },
+      {
+        "type": "image",
+        "src": "p32_2.webp",
+        "vertical": false
+      },
+      {
+        "type": "image",
+        "src": "p32_3.webp",
+        "vertical": false
+      }
+    ]
+  },
+  {
+    "id": "33",
+    "category": "drawing",
+    "title": "100 retratos",
+    "title_en": "100 Portraits",
+    "subtitle": "Desafío personal",
+    "subtitle_en": "Personal Challenge",
+    "desc": "Un desafío que me propuse: dibujar 100 retratos para mejorar en caras, expresiones y parecido. Cada cara usa una técnica distinta, de la línea sola al sombreado y el color. Hecho en Photoshop con tableta gráfica.",
+    "desc_en": "A challenge I set myself: draw 100 portraits to get better at faces, expressions and likeness. Each face uses a different technique, from plain line to shading and color. Made in Photoshop with a graphics tablet.",
+    "stack": [
+      "Photoshop",
+      "Tableta gráfica",
+      "Retrato"
+    ],
+    "assets": [
+      {
+        "type": "image",
+        "src": "p5_4v.webp",
+        "vertical": true
+      },
+      {
+        "type": "image",
+        "src": "p5_7.webp",
+        "vertical": false
+      },
+      {
+        "type": "image",
+        "src": "p5_5.webp",
+        "vertical": false
+      },
+      {
+        "type": "image",
+        "src": "p5_6.webp",
+        "vertical": false
+      },
+      {
+        "type": "image",
+        "src": "p5_8.webp",
+        "vertical": false
+      }
+    ]
+  },
+  {
+    "id": "5",
+    "category": "drawing",
+    "title": "Estudios de gatos",
+    "title_en": "Cat Studies",
+    "subtitle": "Boceto rápido · Anatomía y gesto",
+    "subtitle_en": "Quick Sketching · Anatomy and Gesture",
+    "desc": "Láminas de bocetos rápidos de gatos en distintas poses, para practicar anatomía, gesto y proporciones. Algunos con construcción a la vista y otros con manchas de color. Hecho en Photoshop con tableta gráfica.",
+    "desc_en": "Sheets of quick cat sketches in different poses, to practice anatomy, gesture and proportions. Some show the construction lines and others have color blocking. Made in Photoshop with a graphics tablet.",
+    "stack": [
+      "Photoshop",
+      "Tableta gráfica",
+      "Boceto"
     ],
     "assets": [
       {
@@ -231,17 +464,24 @@
   {
     "id": "6",
     "category": "design",
-    "title": "App UI/UX",
-    "title_en": "App UI/UX",
-    "subtitle": "Diseño de Interfaz Móvil",
-    "subtitle_en": "Mobile Interface Design",
-    "desc": "Diseño completo de interfaz móvil en Figma: desde wireframes de baja fidelidad hasta prototipo interactivo con sistema de diseño propio y guía de estilos.",
-    "desc_en": "Full mobile interface design in Figma: from low-fidelity wireframes to interactive prototype with a custom design system and style guide.",
+    "title": "App de recetas",
+    "title_en": "Recipe App",
+    "subtitle": "UI/UX en Figma · Trabajo de facultad",
+    "subtitle_en": "UI/UX in Figma · University Project",
+    "desc": "Trabajo práctico de la facultad: una app para aprender a cocinar con tutoriales cortos, transmisiones en vivo y canales de cocineros. Hice todo el proceso en Figma: moodboard, wireframes, un style tile con componentes, tipografía, íconos y paleta, las pantallas finales y un prototipo navegable con inicio, búsqueda, perfil del canal y directos. Podés recorrerlo desde el link.",
+    "desc_en": "University assignment: an app for learning to cook through short tutorials, live streams and chefs' channels. I did the whole process in Figma: moodboard, wireframes, a style tile with components, type, icons and palette, the final screens and a clickable prototype covering home, search, channel profile and live streams. You can try it from the link.",
     "stack": [
       "Figma",
-      "UI Design"
+      "UI Design",
+      "Wireframes",
+      "Prototipado"
     ],
     "assets": [
+      {
+        "type": "video",
+        "src": "p6_v0.mp4",
+        "vertical": false
+      },
       {
         "type": "image",
         "src": "p6_0.webp",
@@ -267,22 +507,25 @@
         "src": "p6_4.webp",
         "vertical": true
       }
-    ]
+    ],
+    "external_link": "https://www.figma.com/proto/Kt9SF23xLCg2PnS6PZOX4N/Tp-3.2-Walter?node-id=95-1610&starting-point-node-id=95%3A1610&show-proto-sidebar=1&t=qwXJXCghnJMQZbm4-9"
   },
   {
     "id": "7",
     "category": "design",
-    "title": "UX Research",
-    "title_en": "UX Research",
-    "subtitle": "Prototipo Interactivo",
-    "subtitle_en": "Interactive Prototype",
-    "desc": "Proceso completo de UX: investigación de usuario, arquitectura de información, prototipado de alta fidelidad y test de usabilidad con iteraciones basadas en feedback real.",
-    "desc_en": "Full UX process: user research, information architecture, high-fidelity prototyping, and usability testing with iterations based on real feedback.",
+    "title": "Cultura Digital",
+    "title_en": "Cultura Digital",
+    "subtitle": "Revista + instalación interactiva",
+    "subtitle_en": "Magazine + Interactive Installation",
+    "desc": "Proyecto grupal del Taller de Diseño de Información: una serie de revistas sobre el uso de imágenes generadas con IA en la comunicación (política, publicidad, memes, evolución), exhibidas en una instalación. El visitante escanea el código de barras de una edición y se abre su contenido, por ejemplo cómo marcas como Coca-Cola, Burger King o Levi's usaron IA en sus campañas. Participé en todo el proceso y me ocupé de la electrónica, la programación de la instalación en Unity (C#) y este video 3D, hecho en Blender, que la presenta.",
+    "desc_en": "Group project for the Information Design workshop: a series of magazines about AI-generated images in communication (politics, advertising, memes, evolution), shown in an installation. Visitors scan an issue's barcode and its content opens, such as how brands like Coca-Cola, Burger King or Levi's used AI in their campaigns. I took part in the whole process and handled the electronics, the installation's programming in Unity (C#) and this 3D video, made in Blender, presenting it.",
     "stack": [
-      "Figma",
-      "Prototyping"
+      "Diseño editorial",
+      "Unity",
+      "C#",
+      "Electrónica",
+      "Blender"
     ],
-    "external_link": "https://www.figma.com/proto/Kt9SF23xLCg2PnS6PZOX4N/Tp-3.2-Walter?node-id=95-1610&starting-point-node-id=95%3A1610&show-proto-sidebar=1&t=qwXJXCghnJMQZbm4-9",
     "assets": [
       {
         "type": "video",
@@ -299,12 +542,12 @@
   {
     "id": "8",
     "category": "3d",
-    "title": "Data Driven Motion",
-    "title_en": "Data Driven Motion",
-    "subtitle": "Animación Procedimental / Geo Nodes",
-    "subtitle_en": "Procedural Animation / Geo Nodes",
-    "desc": "Sistema de animación procedimental donde datos externos controlan la geometría en tiempo real a través de Geometry Nodes. Exploración del límite entre diseño y programación.",
-    "desc_en": "Procedural animation system where external data drives geometry in real time through Geometry Nodes. An exploration of the boundary between design and programming.",
+    "title": "Texto en grilla",
+    "title_en": "Pin Grid Type",
+    "subtitle": "Animación procedural / Geometry Nodes",
+    "subtitle_en": "Procedural Animation / Geometry Nodes",
+    "desc": "Animación tipográfica hecha con Geometry Nodes: una grilla densa de piezas chicas se eleva para formar las palabras «Motion Graphics» y después vuelve a bajar, como un tablero de alfileres.",
+    "desc_en": "Type animation built with Geometry Nodes: a dense grid of small pieces rises to form the words “Motion Graphics” and then sinks back, like a pin-art board.",
     "stack": [
       "Blender",
       "Geo Nodes"
@@ -323,84 +566,14 @@
     ]
   },
   {
-    "id": "9",
-    "category": "3d",
-    "title": "Video Reel",
-    "title_en": "Video Reel",
-    "subtitle": "Edición / Color Grading",
-    "subtitle_en": "Editing / Color Grading",
-    "desc": "Compilación de los mejores trabajos de edición y corrección de color del año. Desde spots publicitarios hasta contenido para redes sociales, con flujo de color en DaVinci.",
-    "desc_en": "Compilation of the best editing and color grading work of the year. From advertising spots to social media content, with a color grading workflow in DaVinci.",
-    "stack": [
-      "Premiere",
-      "DaVinci"
-    ],
-    "assets": [
-      {
-        "type": "video",
-        "src": "p9_v0.mp4",
-        "vertical": false
-      },
-      {
-        "type": "image",
-        "src": "p9_0.webp",
-        "vertical": false
-      }
-    ]
-  },
-  {
-    "id": "12",
-    "category": "editing",
-    "title": "Yacoub Developers · Spot I",
-    "title_en": "Yacoub Developers · Spot I",
-    "subtitle": "Edición / Color / Sonido",
-    "subtitle_en": "Editing / Color / Sound",
-    "desc": "Spot para Yacoub Developers, desarrolladora inmobiliaria de Buenos Aires. Es parte de los más de 100 videos que edité para la empresa en 7 meses, cada uno entregado dentro de las 48 horas del rodaje. Edición, corrección de color y diseño sonoro.",
-    "desc_en": "Spot for Yacoub Developers, a real estate developer in Buenos Aires. Part of the 100+ videos I edited for the company in 7 months, each delivered within 48 hours of the shoot. Editing, color grading and sound design.",
-    "stack": [
-      "Premiere",
-      "After Effects",
-      "DaVinci Resolve"
-    ],
-    "assets": [
-      {
-        "type": "video",
-        "src": "p12_v0.mp4",
-        "vertical": false
-      }
-    ]
-  },
-  {
-    "id": "13",
-    "category": "editing",
-    "title": "Yacoub Developers · Spot II",
-    "title_en": "Yacoub Developers · Spot II",
-    "subtitle": "Motion Graphics / Color Grading",
-    "subtitle_en": "Motion Graphics / Color Grading",
-    "desc": "Spot para Yacoub Developers, desarrolladora inmobiliaria de Buenos Aires. Es parte de los más de 100 videos que edité para la empresa en 7 meses, cada uno entregado dentro de las 48 horas del rodaje. Foco en motion graphics y corrección de color para presentar la propiedad.",
-    "desc_en": "Spot for Yacoub Developers, a real estate developer in Buenos Aires. Part of the 100+ videos I edited for the company in 7 months, each delivered within 48 hours of the shoot. Focused on motion graphics and color grading to present the property.",
-    "stack": [
-      "Premiere",
-      "After Effects",
-      "DaVinci Resolve"
-    ],
-    "assets": [
-      {
-        "type": "video",
-        "src": "p13_v0.mp4",
-        "vertical": false
-      }
-    ]
-  },
-  {
     "id": "14",
     "category": "editing",
-    "title": "Yacoub Developers · Spot III",
-    "title_en": "Yacoub Developers · Spot III",
-    "subtitle": "Integración 3D / Sound Design",
-    "subtitle_en": "3D Integration / Sound Design",
-    "desc": "Spot para Yacoub Developers, desarrolladora inmobiliaria de Buenos Aires. Es parte de los más de 100 videos que edité para la empresa en 7 meses, cada uno entregado dentro de las 48 horas del rodaje. Integración de elementos 3D sobre la filmación y diseño sonoro a medida.",
-    "desc_en": "Spot for Yacoub Developers, a real estate developer in Buenos Aires. Part of the 100+ videos I edited for the company in 7 months, each delivered within 48 hours of the shoot. 3D elements integrated into the footage, with custom sound design.",
+    "title": "Yacoub · Viejo vs. en pozo",
+    "title_en": "Yacoub · Old vs. Off-Plan",
+    "subtitle": "Spot comparativo / Producción y post",
+    "subtitle_en": "Comparison spot / Production & post",
+    "desc": "Spot para Yacoub Developers que compara los problemas de un departamento viejo con uno nuevo en pozo, por el mismo precio. Hice la producción (cámaras, sonido e iluminación) y la postproducción completa.",
+    "desc_en": "Spot for Yacoub Developers comparing the problems of an old apartment with a new off-plan one at the same price. I handled production (camera, sound and lighting) and full post-production.",
     "stack": [
       "Premiere",
       "After Effects",
@@ -415,14 +588,58 @@
     ]
   },
   {
+    "id": "13",
+    "category": "editing",
+    "title": "Yacoub · Inauguración",
+    "title_en": "Yacoub · Grand Opening",
+    "subtitle": "Teaser de lanzamiento / Producción y post",
+    "subtitle_en": "Launch teaser / Production & post",
+    "desc": "Teaser para la inauguración de un nuevo desarrollo de Yacoub, pensado para generar expectativa en los días previos. Hice la producción (cámaras, sonido e iluminación) y la postproducción completa.",
+    "desc_en": "Teaser for the opening of a new Yacoub development, built to create hype in the days before launch. I handled production (camera, sound and lighting) and full post-production.",
+    "stack": [
+      "Premiere",
+      "After Effects",
+      "DaVinci Resolve"
+    ],
+    "assets": [
+      {
+        "type": "video",
+        "src": "p13_v0.mp4",
+        "vertical": false
+      }
+    ]
+  },
+  {
+    "id": "12",
+    "category": "editing",
+    "title": "Yacoub · Búsqueda de asesores",
+    "title_en": "Yacoub · Hiring Sales Advisors",
+    "subtitle": "Campaña de reclutamiento / Producción y post",
+    "subtitle_en": "Recruitment campaign / Production & post",
+    "desc": "Campaña para Yacoub Developers para sumar asesores comerciales en varias localidades cercanas a La Plata. Hice la producción (cámaras, sonido e iluminación) y la postproducción completa.",
+    "desc_en": "Campaign for Yacoub Developers to recruit sales advisors across several towns near La Plata. I handled production (camera, sound and lighting) and full post-production.",
+    "stack": [
+      "Premiere",
+      "After Effects",
+      "DaVinci Resolve"
+    ],
+    "assets": [
+      {
+        "type": "video",
+        "src": "p12_v0.mp4",
+        "vertical": false
+      }
+    ]
+  },
+  {
     "id": "15",
     "category": "editing",
-    "title": "Yacoub Developers · Spot IV",
-    "title_en": "Yacoub Developers · Spot IV",
-    "subtitle": "Post-Producción Completa",
-    "subtitle_en": "Full Post-Production",
-    "desc": "Spot para Yacoub Developers, desarrolladora inmobiliaria de Buenos Aires. Es parte de los más de 100 videos que edité para la empresa en 7 meses, cada uno entregado dentro de las 48 horas del rodaje. Post-producción completa: edición, color, motion graphics, sonido y exportación para cada red.",
-    "desc_en": "Spot for Yacoub Developers, a real estate developer in Buenos Aires. Part of the 100+ videos I edited for the company in 7 months, each delivered within 48 hours of the shoot. Full post-production: edit, color, motion graphics, sound and export for each platform.",
+    "title": "Yacoub · Institucional",
+    "title_en": "Yacoub · Brand Video",
+    "subtitle": "Video institucional / Postproducción",
+    "subtitle_en": "Brand video / Post-production",
+    "desc": "Video institucional de Yacoub Developers, desarrolladora inmobiliaria de Buenos Aires, armado en gran parte con material de archivo de la empresa. Hice la postproducción completa.",
+    "desc_en": "Brand video for Yacoub Developers, a real estate developer in Buenos Aires, cut largely from the company's archive footage. I handled full post-production.",
     "stack": [
       "Premiere",
       "After Effects",
@@ -433,6 +650,86 @@
         "type": "video",
         "src": "p15_v0.mp4",
         "vertical": false
+      }
+    ]
+  },
+  {
+    "id": "24",
+    "category": "editing",
+    "title": "God Is Above · Anuncios con IA",
+    "title_en": "God Is Above · AI Ads",
+    "subtitle": "Anuncios B2C / Video con IA",
+    "subtitle_en": "B2C Ads / AI Video",
+    "desc": "Anuncios para God Is Above, una marca B2C de Países Bajos. A partir del brief del cliente dirigí la generación de imágenes, video y voz con IA, y edité cada pieza. Produzco 10 anuncios por semana, cada uno con 4 hooks para testear.",
+    "desc_en": "Ads for God Is Above, a B2C brand from the Netherlands. Working from the client's brief, I directed the AI generation of images, video and voice, and edited each piece. I produce 10 ads a week, each with 4 hooks for testing.",
+    "stack": [
+      "Google Flow Studio",
+      "Higgsfield",
+      "ElevenLabs",
+      "Premiere Pro",
+      "CapCut"
+    ],
+    "assets": [
+      {
+        "type": "video",
+        "src": "p24_v0.mp4",
+        "vertical": true,
+        "label": "Hook reel",
+        "label_en": "Hook reel"
+      },
+      {
+        "type": "video",
+        "src": "p23_v0.mp4",
+        "vertical": true,
+        "label": "Motion graphics",
+        "label_en": "Motion graphics"
+      },
+      {
+        "type": "video",
+        "src": "p26_v0.mp4",
+        "vertical": true,
+        "label": "Podcast visual",
+        "label_en": "Visual podcast"
+      },
+      {
+        "type": "video",
+        "src": "p25_v0.mp4",
+        "vertical": true,
+        "label": "Steve Jobs",
+        "label_en": "Steve Jobs"
+      }
+    ]
+  },
+  {
+    "id": "27",
+    "category": "editing",
+    "title": "God Is Above · Canciones animadas",
+    "title_en": "God Is Above · Animated Songs",
+    "subtitle": "Video musical / Animación con IA",
+    "subtitle_en": "Music Video / AI Animation",
+    "desc": "Canciones animadas para God Is Above, con personajes al estilo de la animación 3D. A partir del brief dirigí la generación de imágenes, video y música con IA, y edité el resultado al ritmo de la canción.",
+    "desc_en": "Animated songs for God Is Above, with characters in a 3D-animation style. Working from the brief, I directed the AI generation of images, video and music, and edited the result to the beat.",
+    "stack": [
+      "Google Flow Studio",
+      "Higgsfield",
+      "Suno",
+      "Premiere Pro",
+      "CapCut"
+    ],
+    "assets": [
+      {
+        "type": "video",
+        "src": "p27_v0.mp4",
+        "vertical": true,
+        "label": "Canción 1",
+        "label_en": "Song 1"
+      },
+      {
+        "type": "video",
+        "src": "p28_v0.mp4",
+        "vertical": true,
+        "label": "Canción 2",
+        "label_en": "Song 2"
       }
     ]
   },
@@ -458,27 +755,6 @@
     ]
   },
   {
-    "id": "17",
-    "category": "design",
-    "title": "Colorful Creations",
-    "title_en": "Colorful Creations",
-    "subtitle": "Logo Design",
-    "subtitle_en": "Logo Design",
-    "desc": "Diseño de logotipo e identidad visual.",
-    "desc_en": "Logo design and visual identity.",
-    "stack": [
-      "Illustrator",
-      "Branding"
-    ],
-    "assets": [
-      {
-        "type": "image",
-        "src": "logofolio-colorful.png",
-        "vertical": false
-      }
-    ]
-  },
-  {
     "id": "18",
     "category": "design",
     "title": "Handyman Services",
@@ -495,48 +771,6 @@
       {
         "type": "image",
         "src": "logofolio-handyman.png",
-        "vertical": false
-      }
-    ]
-  },
-  {
-    "id": "19",
-    "category": "design",
-    "title": "Nature's Bounty",
-    "title_en": "Nature's Bounty",
-    "subtitle": "Logo Design",
-    "subtitle_en": "Logo Design",
-    "desc": "Diseño de logotipo e identidad visual.",
-    "desc_en": "Logo design and visual identity.",
-    "stack": [
-      "Illustrator",
-      "Branding"
-    ],
-    "assets": [
-      {
-        "type": "image",
-        "src": "logofolio-nature.png",
-        "vertical": false
-      }
-    ]
-  },
-  {
-    "id": "20",
-    "category": "design",
-    "title": "Organic Harvest",
-    "title_en": "Organic Harvest",
-    "subtitle": "Logo Design",
-    "subtitle_en": "Logo Design",
-    "desc": "Diseño de logotipo e identidad visual.",
-    "desc_en": "Logo design and visual identity.",
-    "stack": [
-      "Illustrator",
-      "Branding"
-    ],
-    "assets": [
-      {
-        "type": "image",
-        "src": "logofolio-organic.png",
         "vertical": false
       }
     ]
@@ -580,168 +814,6 @@
         "type": "image",
         "src": "logofolio-velocity.png",
         "vertical": false
-      }
-    ]
-  },
-  {
-    "id": "23",
-    "category": "ai-videos",
-    "title": "Animación Motion Graphics AI",
-    "title_en": "Motion Graphics AI Animation",
-    "subtitle": "Video Generativo / AI Pipeline",
-    "subtitle_en": "Generative Video / AI Pipeline",
-    "desc": "Animación experimental que combina técnicas de motion graphics con modelos de video generativo por inteligencia artificial.",
-    "desc_en": "Experimental animation combining motion graphics techniques with generative AI video models.",
-    "stack": [
-      "Kling AI",
-      "Seedance",
-      "Higgsfield",
-      "After Effects"
-    ],
-    "assets": [
-      {
-        "type": "video",
-        "src": "p23_v0.mp4",
-        "vertical": true
-      }
-    ]
-  },
-  {
-    "id": "24",
-    "category": "ai-videos",
-    "title": "Hook Reel Animado AI",
-    "title_en": "AI Animated Hook Reel",
-    "subtitle": "Social Media Reel / AI Motion",
-    "subtitle_en": "Social Media Reel / AI Motion",
-    "desc": "Pieza audiovisual dinámica diseñada para alto impacto y retención, con personajes y animación generada por IA.",
-    "desc_en": "Dynamic audiovisual piece engineered for high impact and retention, featuring AI-generated characters and animation.",
-    "stack": [
-      "Kling AI",
-      "Higgsfield",
-      "Premiere",
-      "ElevenLabs"
-    ],
-    "assets": [
-      {
-        "type": "video",
-        "src": "p24_v0.mp4",
-        "vertical": true
-      }
-    ]
-  },
-  {
-    "id": "25",
-    "category": "ai-videos",
-    "title": "Steve Jobs — AI Storytelling",
-    "title_en": "Steve Jobs — AI Storytelling",
-    "subtitle": "Storytelling Visual / AI Voice & Motion",
-    "subtitle_en": "Visual Storytelling / AI Voice & Motion",
-    "desc": "Recreación conceptual y narrativa con síntesis de voz y video generativo por IA, enfocada en storytelling cinematográfico. Pieza conceptual sin afiliación con Apple ni con la familia Jobs.",
-    "desc_en": "Conceptual narrative recreation using AI voice synthesis and generative video, focused on cinematic storytelling. A spec piece with no affiliation with Apple or the Jobs family.",
-    "stack": [
-      "Kling AI",
-      "ElevenLabs",
-      "Suno",
-      "Premiere"
-    ],
-    "assets": [
-      {
-        "type": "video",
-        "src": "p25_v0.mp4",
-        "vertical": true
-      }
-    ]
-  },
-  {
-    "id": "26",
-    "category": "ai-videos",
-    "title": "Podcast Visual AI",
-    "title_en": "AI Visual Podcast",
-    "subtitle": "Generación Audiovisual / AI Sync",
-    "subtitle_en": "Audiovisual Generation / AI Sync",
-    "desc": "Formato estilo podcast complementado con escenas visuales e hiperrealismo generado mediante modelos de difusión de video.",
-    "desc_en": "Podcast-style format augmented with visual scenes and hyperrealism generated through video diffusion models.",
-    "stack": [
-      "Google Flow Studio",
-      "Kling AI",
-      "ElevenLabs",
-      "Premiere"
-    ],
-    "assets": [
-      {
-        "type": "video",
-        "src": "p26_v0.mp4",
-        "vertical": true
-      }
-    ]
-  },
-  {
-    "id": "27",
-    "category": "ai-videos",
-    "title": "Pixar Style Song — Hook IV",
-    "title_en": "Pixar Style Song — Hook IV",
-    "subtitle": "Animación Estilo 3D / AI Music Video",
-    "subtitle_en": "3D Style Animation / AI Music Video",
-    "desc": "Clip musical animado con dirección de arte inspirada en animación 3D cinematográfica, generado íntegramente con pipelines de IA.",
-    "desc_en": "Animated music clip with art direction inspired by cinematic 3D animation, generated entirely with AI pipelines.",
-    "stack": [
-      "Suno",
-      "Kling AI",
-      "Higgsfield",
-      "Seedance"
-    ],
-    "assets": [
-      {
-        "type": "video",
-        "src": "p27_v0.mp4",
-        "vertical": true
-      }
-    ]
-  },
-  {
-    "id": "28",
-    "category": "ai-videos",
-    "title": "Canción Animada Estilo Pixar",
-    "title_en": "Pixar Style Animated Song",
-    "subtitle": "Video Musical Generativo / 3D Look",
-    "subtitle_en": "Generative Music Video / 3D Look",
-    "desc": "Video musical con personajes estilizados y banda sonora original generada mediante inteligencia artificial.",
-    "desc_en": "Music video featuring stylized characters and an original AI-generated soundtrack.",
-    "stack": [
-      "Suno",
-      "Seedance",
-      "Kling AI",
-      "After Effects"
-    ],
-    "assets": [
-      {
-        "type": "video",
-        "src": "p28_v0.mp4",
-        "vertical": true
-      }
-    ]
-  },
-  {
-    "id": "29",
-    "category": "ai-videos",
-    "title": "Pixar Style Song — Extended Cut",
-    "title_en": "Pixar Style Song — Extended Cut",
-    "subtitle": "Versión Extendida / Animación AI Completa",
-    "subtitle_en": "Extended Version / Full AI Animation",
-    "desc": "Versión extendida de la pieza musical animada estilo Pixar, con transiciones rítmicas completas y mayor detalle visual.",
-    "desc_en": "Extended version of the Pixar-style animated musical piece, featuring full rhythmic transitions and richer visual detail.",
-    "stack": [
-      "Suno",
-      "Kling AI",
-      "Seedance",
-      "ElevenLabs",
-      "Premiere"
-    ],
-    "assets": [
-      {
-        "type": "video",
-        "src": "p29_v0.mp4",
-        "vertical": true
       }
     ]
   }

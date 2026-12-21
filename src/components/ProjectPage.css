@@ -513,3 +513,72 @@
     animation: none;
   }
 }
+
+/* Varios verticales en fila, como celulares: comparten el ancho y no pasan del alto de la pantalla */
+.pp .main-display-container.is-wall {
+  aspect-ratio: auto;
+  max-height: none;
+  padding: 22px 70px;
+}
+
+.vertical-wall {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+.wall-item {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: calc(min(66vh, 640px) * 0.5625);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wall-item video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  background: #000;
+  border: 1px solid var(--border-dim);
+}
+
+.wall-item figcaption {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.wall-item figcaption::before {
+  content: "// ";
+  color: var(--accent-color);
+}
+
+/* en el celular la fila se desliza de costado, un video por vez */
+@media (max-width: 768px) {
+  .pp .main-display-container.is-wall {
+    padding: 14px 0;
+  }
+
+  .pp .main-display-container.is-wall .nav-sidebar-btn {
+    display: none;
+  }
+
+  .vertical-wall {
+    justify-content: flex-start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 0 14px;
+  }
+
+  .wall-item {
+    flex: 0 0 66vw;
+    max-width: none;
+    scroll-snap-align: center;
+  }
+}

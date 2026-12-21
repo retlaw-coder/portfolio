@@ -30,7 +30,7 @@
   grid-template-areas:
     "a a a a a a a b b b b b"
     "a a a a a a a c c c c c"
-    "d d d d d e e e e f f f";
+    "d d d d d d e e e e e e";
   gap: 14px;
 }
 
@@ -39,7 +39,6 @@
 .area-card--c { grid-area: c; }
 .area-card--d { grid-area: d; }
 .area-card--e { grid-area: e; }
-.area-card--f { grid-area: f; }
 
 .area-card {
   position: relative;
@@ -181,7 +180,6 @@
 .area-card:nth-child(3) { transition-delay: 0.14s; }
 .area-card:nth-child(4) { transition-delay: 0.21s; }
 .area-card:nth-child(5) { transition-delay: 0.28s; }
-.area-card:nth-child(6) { transition-delay: 0.35s; }
 
 @media (max-width: 900px) {
   .areas-grid {
@@ -192,15 +190,14 @@
       "a a"
       "a a"
       "b c"
-      "d d"
-      "e f";
+      "d e";
   }
 }
 
 @media (max-width: 520px) {
   .areas-grid {
     grid-template-columns: 1fr;
-    grid-template-areas: "a" "b" "c" "d" "e" "f";
+    grid-template-areas: "a" "b" "c" "d" "e";
     grid-auto-rows: 58vw;
   }
 

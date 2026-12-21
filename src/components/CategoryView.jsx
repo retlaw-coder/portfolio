@@ -29,7 +29,9 @@ export default function CategoryView({ currentLang }) {
     const navigate = useNavigate();
     const es = currentLang === 'es';
 
-    const key = category.toLowerCase();
+    // AI Videos se unió a Edición de video: los links viejos abren el área unificada
+    const ALIASES = { 'ai-videos': 'editing' };
+    const key = ALIASES[category.toLowerCase()] || category.toLowerCase();
     const config = CATEGORIES_CONFIG[key];
     const categoryProjects = projectsOf(key);
     const rawIndex = parseInt(searchParams.get('p') || '0', 10);

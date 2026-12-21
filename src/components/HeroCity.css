@@ -159,6 +159,24 @@
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.9);
 }
 
+/* el puesto es lo más importante de la portada: blanco, más grande y sobre vidrio oscuro,
+   para que se lea encima de la ciudad (también en el celular) */
+.city-hero-content .hero-role {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 8px 12px;
+  font-size: clamp(0.78rem, 1.3vw, 0.95rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #fff;
+  opacity: 1;
+  background: rgba(5, 5, 5, 0.72);
+  border-left: 3px solid var(--accent-color);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  text-shadow: none;
+}
+
 /* ciudad blanca: viñeta más suave (la ciudad es clara) */
 .city-vignette.is-light {
   background:
