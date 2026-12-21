@@ -128,9 +128,15 @@ function AppContent() {
     );
 }
 
+// Herramientas agrupadas, todas a la vista
+const TOOL_GROUPS = [
+    { es: 'Edición', en: 'Editing', items: 'Premiere Pro, DaVinci Resolve, After Effects' },
+    { es: 'Diseño y 3D', en: 'Design & 3D', items: 'Photoshop, Illustrator, Blender, Figma' },
+    { es: 'IA generativa', en: 'Generative AI', items: 'Kling, Higgsfield, Seedance, Google Flow, ElevenLabs, Suno' },
+    { es: 'Web', en: 'Web', items: 'React / Next.js, JS / TS, HTML, CSS' },
+];
+
 function HomePage({ currentLang, onContactClick }) {
-    const [adobeOpen, setAdobeOpen] = useState(false);
-    const [aiToolsOpen, setAiToolsOpen] = useState(false);
     const es = currentLang === 'es';
 
     return (
@@ -141,8 +147,7 @@ function HomePage({ currentLang, onContactClick }) {
 
             <section className="cv-section">
                 <div className="cv-header">
-                    <h2>// ABOUT_ME</h2>
-                    <span className="cv-id">ID:2026 v3.1</span>
+                    <h2>// {es ? 'Sobre mí' : 'About me'}</h2>
                 </div>
                 <p className="cv-intro">
                     {es
@@ -151,80 +156,38 @@ function HomePage({ currentLang, onContactClick }) {
                 </p>
                 <div className="cv-grid">
                     <div className="cv-col">
-                        <h4 className="cv-label">STACK_TOOLS</h4>
+                        <h4 className="cv-label">{es ? 'Herramientas' : 'Tools'}</h4>
                         <ul className="tech-list">
-                            <li><span>DAVINCI RESOLVE</span></li>
-                            <li><span>BLENDER</span></li>
-
-                            {/* Adobe Dropdown */}
-                            <li className={`tech-dropdown-item ${adobeOpen ? 'open' : ''}`}>
-                                <button
-                                    type="button"
-                                    onClick={() => setAdobeOpen(prev => !prev)}
-                                    className="tech-dropdown-trigger interactive-btn"
-                                    aria-expanded={adobeOpen}
-                                >
-                                    <span>Adobe <span className="dropdown-caret">{adobeOpen ? '▾' : '▸'}</span></span>
-                                </button>
-                                {adobeOpen && (
-                                    <ul className="tech-sublist">
-                                        <li><span>PREMIERE PRO</span></li>
-                                        <li><span>AFTER EFFECTS</span></li>
-                                        <li><span>PHOTOSHOP</span></li>
-                                        <li><span>ILLUSTRATOR</span></li>
-                                    </ul>
-                                )}
-                            </li>
-
-                            {/* AI Tools Dropdown */}
-                            <li className={`tech-dropdown-item ${aiToolsOpen ? 'open' : ''}`}>
-                                <button
-                                    type="button"
-                                    onClick={() => setAiToolsOpen(prev => !prev)}
-                                    className="tech-dropdown-trigger interactive-btn"
-                                    aria-expanded={aiToolsOpen}
-                                >
-                                    <span>AI TOOLS <span className="dropdown-caret">{aiToolsOpen ? '▾' : '▸'}</span></span>
-                                </button>
-                                {aiToolsOpen && (
-                                    <ul className="tech-sublist">
-                                        <li><span>KLING</span></li>
-                                        <li><span>HIGGSFIELD</span></li>
-                                        <li><span>SEEDANCE</span></li>
-                                        <li><span>GOOGLE FLOW STUDIO</span></li>
-                                        <li><span>ELEVEN LABS</span></li>
-                                        <li><span>SUNO</span></li>
-                                    </ul>
-                                )}
-                            </li>
-
-                            <li><span>JS / TS, HTML, CSS</span></li>
-                            <li><span>REACT / NEXT.JS</span></li>
-                            <li><span>FIGMA</span></li>
+                            {TOOL_GROUPS.map((g) => (
+                                <li key={g.en} className="tech-group">
+                                    <span className="tech-group-name">{es ? g.es : g.en}</span>
+                                    <span className="tech-group-items">{g.items}</span>
+                                </li>
+                            ))}
                         </ul>
                     </div>
 
                     <div className="cv-col">
-                        <h4 className="cv-label">HISTORIAL_LOG</h4>
+                        <h4 className="cv-label">{es ? 'Experiencia' : 'Experience'}</h4>
                         <div className="cv-entry">
-                            <span className="year">/// {es ? 'FEB - AGO 2026' : 'FEB - AUG 2026'}</span>
+                            <span className="year">{es ? 'FEB - AGO 2026' : 'FEB - AUG 2026'}</span>
                             <p>Filmmaker & Video Editor</p>
                             <small>Yacoub Developers ({es ? 'desarrolladora inmobiliaria' : 'real estate developer'}), Buenos Aires</small>
                         </div>
                         <div className="cv-entry">
-                            <span className="year">/// {es ? 'SEP 2022 - HOY' : 'SEP 2022 - PRESENT'}</span>
+                            <span className="year">{es ? 'SEP 2022 - HOY' : 'SEP 2022 - PRESENT'}</span>
                             <p>{es ? 'Editor de Video & Diseñador Multimedia Freelance' : 'Freelance Video Editor & Multimedia Designer'}</p>
                             <small>{es ? 'Remoto · clientes en Argentina, Países Bajos y EE. UU.' : 'Remote · clients in Argentina, the Netherlands and the US'}</small>
                         </div>
                         <div className="cv-entry">
-                            <span className="year">/// {es ? '2020 - HOY' : '2020 - PRESENT'}</span>
+                            <span className="year">{es ? '2020 - HOY' : '2020 - PRESENT'}</span>
                             <p>{es ? 'Diseño Multimedial (en curso)' : 'Multimedia Design (in progress)'}</p>
                             <small>Universidad Nacional de La Plata</small>
                         </div>
                     </div>
 
                     <div className="cv-col action-col">
-                        <h4 className="cv-label">INITIATE_CONTACT</h4>
+                        <h4 className="cv-label">{es ? 'Contacto' : 'Contact'}</h4>
                         <p className="contact-text">
                             {es ? 'Disponible para trabajo remoto.' : 'Available for remote work.'}
                         </p>
@@ -234,10 +197,10 @@ function HomePage({ currentLang, onContactClick }) {
                         </ul>
                         <button
                             className="contact-btn-red interactive-btn open-contact-trigger"
-                            aria-label={currentLang === 'es' ? 'Iniciar nuevo proyecto' : 'Start a new project'}
+                            aria-label={es ? 'Abrir formulario de contacto' : 'Open contact form'}
                             onClick={onContactClick}
                         >
-                            {currentLang === 'es' ? 'INICIAR PROYECTO ->' : 'START PROJECT ->'}
+                            {es ? 'Escribime →' : 'Get in touch →'}
                         </button>
                     </div>
                 </div>
