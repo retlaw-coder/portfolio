@@ -231,7 +231,6 @@ function HomePage({ currentLang, onContactClick }) {
                         <ul className="contact-links">
                             <li><a href="mailto:waltercustodio.dm@gmail.com">waltercustodio.dm@gmail.com</a></li>
                             <li><a href="https://www.linkedin.com/in/walter-custodio-95a1b6217/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
-                            <li><a href={`${import.meta.env.BASE_URL}CV_EN.pdf`} target="_blank" rel="noopener noreferrer">{es ? 'Descargar CV (PDF) ↓' : 'Download CV (PDF) ↓'}</a></li>
                         </ul>
                         <button
                             className="contact-btn-red interactive-btn open-contact-trigger"

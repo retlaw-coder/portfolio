@@ -20,7 +20,7 @@ export const CATEGORIES_CONFIG = {
     "design": { 
         title: "Diseño", 
         title_en: "Design", 
-        img: `${BASE}assets/p6_0_thumb.webp`,
+        img: `${BASE}assets/p6_card_thumb.webp`,
         desc: "Interfaces, diseño editorial e identidad: el prototipo de una app de recetas, una revista con instalación interactiva y una selección de logos.",
         desc_en: "Interfaces, editorial design and identity: a recipe app prototype, a magazine with an interactive installation and a selection of logos."
     },

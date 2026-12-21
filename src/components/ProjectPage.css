@@ -97,14 +97,13 @@
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(2.2rem, 3.3vw, 3.6rem);
-  line-height: 0.9;
-  letter-spacing: -0.035em;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
   margin: 0;
   overflow-wrap: anywhere;
   text-wrap: balance;
   color: #fff;
-  text-shadow: -3px 0 0 var(--magenta), 3px 0 0 var(--cyan);
 }
 
 .pp-subtitle {
@@ -191,21 +190,17 @@
   outline-offset: 2px;
 }
 
-/* Número de página */
+/* Número de página: abajo a la derecha, sin tapar la imagen */
 .display-counter {
   position: absolute;
-  top: 12px;
-  left: 12px;
+  right: 16px;
+  bottom: 56px;
   z-index: 21;
-  padding: 4px 10px;
-  background: var(--glass);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid var(--border-dim);
-  color: #fff;
+  padding: 4px 8px;
+  background: rgba(0, 0, 0, 0.55);
+  color: rgba(255, 255, 255, 0.8);
   font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 0.75rem;
   pointer-events: none;
 }
 
@@ -316,13 +311,10 @@
 
 .pp-caption {
   margin: 0;
-  padding: 20px 22px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border-dim);
-  border-left: 2px solid var(--accent-color);
-  font-size: 1.02rem;
-  line-height: 1.6;
-  color: var(--text-color);
+  max-width: 36em;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.86);
 }
 
 .pp-stack-label {
@@ -332,24 +324,28 @@
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  opacity: 0.7;
+  opacity: 0.5;
 }
 
 .pp-stack ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 4px 0;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .pp-stack li {
-  padding: 5px 10px;
-  border: 1px solid var(--border-dim);
-  color: var(--text-color);
+  color: rgba(255, 255, 255, 0.7);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
+}
+
+.pp-stack li:not(:last-child)::after {
+  content: '·';
+  margin: 0 10px;
+  color: rgba(255, 255, 255, 0.35);
 }
 
 .pp-button {
@@ -474,10 +470,6 @@
 
   .pp-chapters::-webkit-scrollbar {
     display: none;
-  }
-
-  .pp-title {
-    text-shadow: -2px 0 0 var(--magenta), 2px 0 0 var(--cyan);
   }
 
   .pp .main-display-container {
