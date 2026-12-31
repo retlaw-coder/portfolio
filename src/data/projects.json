@@ -734,6 +734,37 @@
     ]
   },
   {
+    "id": "34",
+    "category": "editing",
+    "title": "Explainers animados",
+    "title_en": "Animated Explainers",
+    "subtitle": "Video para redes / Animación con IA",
+    "subtitle_en": "Social Video / AI Animation",
+    "desc": "Explainers animados en inglés para redes, de alrededor de un minuto: cómo Ford vendió su equipo de Fórmula 1 por un dólar y cómo Luka Dončić saca ventaja frenando. Elegí los temas y dirigí el guion, la voz y el estilo ilustrado; la animación está hecha en código con Claude Code y Remotion, y la narración con ElevenLabs.",
+    "desc_en": "Animated explainers for social media, about a minute each: how Ford sold its Formula 1 team for one dollar, and how Luka Dončić gains an edge by braking. I chose the topics and directed the script, voice and illustrated style; the animation is built in code with Claude Code and Remotion, and the narration with ElevenLabs.",
+    "stack": [
+      "Claude Code",
+      "Remotion",
+      "ElevenLabs"
+    ],
+    "assets": [
+      {
+        "type": "video",
+        "src": "p34_v0.mp4",
+        "vertical": true,
+        "label": "Ford y el dólar",
+        "label_en": "Ford's $1 mistake"
+      },
+      {
+        "type": "video",
+        "src": "p35_v0.mp4",
+        "vertical": true,
+        "label": "Luka Dončić",
+        "label_en": "Luka Dončić"
+      }
+    ]
+  },
+  {
     "id": "16",
     "category": "design",
     "title": "EcoTech Solutions",
